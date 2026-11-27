@@ -1,0 +1,18 @@
+name: Lean
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Check that the main theorem uses only the standard axioms
+        run: |
+          lake env lean scripts/Axioms.lean | tee axioms.txt
+          grep -q "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt
+          ! grep -q sorryAx axioms.txt

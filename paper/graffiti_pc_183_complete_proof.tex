@@ -1,0 +1,419 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\ecc}{ecc}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\gc}{\gamma_c}
+
+\hypersetup{pdftitle={A proof of Graffiti.pc Conjecture 183}}
+\title{A proof of Graffiti.pc Conjecture 183}
+\author{Developed with ChatGPT (OpenAI) and Claude (Anthropic)}
+\date{November 27, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\begin{abstract}
+We prove a lower bound on the sum of the maximum leaf number and the
+maximum order of an induced bipartite subgraph. The only case requiring
+an improvement on the bound of DeLaVi\~na and Waller has radius three
+and a centre with exactly one vertex at distance three. We show that a
+hypothetical counterexample in this case has a dominating odd hole. An
+analysis of the attachments to this hole excludes the counterexample.
+\end{abstract}
+
+\begin{theorem}[Graffiti.pc Conjecture 183]
+\label{thm:target}
+Let \(G\) be a finite simple connected graph with \(n\geq 2\) vertices.
+Let \(L_s(G)\) be the maximum number of leaves in a spanning tree of \(G\),
+and let \(b(G)\) be the maximum order of an induced bipartite subgraph.
+Then
+\[
+ L_s(G)+b(G)\ \geq\ \Delta(G^2)+2\rad(G^2).
+\]
+Here \(G^2\) joins distinct vertices whose distance in \(G\) is at most two.
+\end{theorem}
+
+The conjecture was announced in 2005 \cite{wow}. A public research
+record also reduces the conjecture to a claw-free graph with a unique
+vertex in the third distance layer of a distinguished vertex \cite{notes183}.
+We write \(\gc(G)\) for the minimum order of a connected dominating set.
+We use \(P_k\) and \(C_k\) for the path and cycle on \(k\) vertices.
+A hole is an induced cycle on at least four vertices.
+For a set \(S\), its closed neighborhood \(N[S]\) consists of \(S\) and
+all vertices with a neighbor in \(S\).
+
+\section{The distance reduction}
+
+For \(n=2\), the two sides of the claimed inequality are \(4\) and \(3\),
+respectively. For \(n\geq3\) we have \(L_s(G)=n-\gc(G)\).
+The internal vertices of a spanning tree form a connected dominating set.
+Conversely, one can take a spanning tree on a minimum connected
+dominating set and attach every other vertex to it as a leaf.
+DeLaVi\~na and Waller \cite[Theorems 4 and 5]{dw} prove
+\[
+ L_s(G)+b(G)\geq n+1,
+ \qquad
+ L_s(G)+b(G)\geq n+2\quad\text{if }G\text{ contains an induced claw}.
+\]
+In the second bound they prove the stronger increment
+\(\lceil\mu/2\rceil\) over \(n\), where \(\mu\) is the maximum
+independence number of a vertex neighborhood.
+
+Put \(r=\rad(G)\) and \(s=n-1-\Delta(G^2)\). Choose a vertex \(v\)
+with exactly \(s\) vertices at distance at least three in \(G\).
+The distance between any two vertices in \(G^2\) is the ceiling of
+half their distance in \(G\). One direction follows by taking steps of
+length at most two on a shortest path in \(G\). The other follows by
+expanding every edge of a path in \(G^2\) to at most two edges in \(G\).
+Thus \(\rad(G^2)=\lceil r/2\rceil\), and the bound \(n+1\) suffices if
+\[
+ s\geq 2\lceil r/2\rceil-2.
+\]
+This holds when \(r=1\). When \(r\geq 2\), the distance layers from
+\(3\) through \(r\) yield \(s\geq r-2\), which suffices for even \(r\).
+For odd \(r\geq5\), the only other possibility is \(s=r-2\). Then every
+layer from \(3\) through \(r\) is a singleton and no later layer exists.
+The first neighbor of \(v\) along a shortest path to the last layer is
+within \(r-1\) of each of these singleton vertices. It is within three
+of every vertex in the first two layers and of \(v\). This contradicts
+the definition of \(r\).
+
+Consequently any counterexample satisfies
+\begin{equation}
+\label{eq:core}
+ \rad(G)=3,\qquad
+ \{u:\dist_G(v,u)\geq3\}=\{z\},\qquad
+ G\text{ is claw-free},\qquad b(G)-\gc(G)=1.
+\end{equation}
+Indeed, the only remaining square degree is \(\Delta(G^2)=n-2\).
+The conjecture then asks for \(L_s+b\geq n+2\).
+In particular \(\dist_G(v,z)=3\).
+
+\section{A longest hole and its attachments}
+
+We first record a local form of the construction used by
+DeLaVi\~na and Waller.
+
+\begin{lemma}
+\label{lem:gap}
+If \(S\) induces a bipartite subgraph and a nonempty connected set \(D\)
+dominates \(N[S]\), then \(b(G)-\gc(G)\geq |S|-|D|\).
+\end{lemma}
+
+\begin{proof}
+If \(N[S]=V(G)\), the conclusion follows from the definitions.
+Otherwise choose \(x\notin N[S]\) with a neighbor \(q\in N[S]\).
+Take an inclusion-maximal connected induced bipartite subgraph on
+a set \(B\) inside \(V(G)\setminus N[S]\), containing \(x\).
+There are no edges from \(B\) to \(S\), so \(S\cup B\) induces a
+bipartite graph.
+
+If \(|B|\geq2\), delete a leaf \(y\neq x\) of a spanning tree of
+\(G[B]\) and enlarge \(D\) to \(D\cup\{q\}\cup(B\setminus\{y\})\).
+This set is connected since \(D\) dominates \(q\), \(q\) is adjacent to
+\(x\), and \(B\setminus\{y\}\) remains connected. Every vertex outside
+\(N[S]\cup B\) adjacent to \(B\) has a neighbor in each part of the
+bipartition of \(G[B]\). Otherwise it could be added to \(B\), contrary
+to maximality. It therefore still has a neighbor in \(B\setminus\{y\}\).
+The deleted leaf has a neighbor there too. If \(B=\{x\}\), maximality
+means that \(x\) has no neighbors outside \(N[S]\) and adding \(q\) suffices.
+In either case the enlarged connected set dominates \(N[S\cup B]\),
+and it grows by at most \(|B|\). Repetition proves the inequality.
+\end{proof}
+
+\begin{lemma}
+\label{lem:longest}
+Under \eqref{eq:core}, a longest induced cycle is odd, of order
+\(\ell\geq7\), and \(G\) has no induced \(P_\ell\).
+\end{lemma}
+
+\begin{proof}
+Take a shortest path \(v,a,y,z\). Since the radius is three, some
+vertex \(x\) is at distance at least three from \(a\). All vertices of
+\(N[v]\) are within two of \(a\), and so is \(z\). By \eqref{eq:core},
+\(x\) is at distance two from \(v\). Choose a common neighbor \(a'\)
+of \(v,x\). The distance from \(a\) to \(x\) excludes the edges
+\(aa'\), \(ax\), and \(yx\). Also \(a'y\) cannot be an edge,
+as then \(y\) is the centre of a claw with leaves \(a,a',z\).
+The remaining possible chords of \(z,y,a,v,a',x\), apart from \(zx\),
+are excluded by their distance layers from \(v\). These six vertices
+therefore induce \(P_6\) or \(C_6\), according as \(zx\) is absent or present.
+
+A connected induced bipartite subgraph of a claw-free graph has maximum
+degree at most two, and is thus a path or an even cycle if it has at
+least two vertices. Suppose \(P\) is an inclusion-maximal connected
+induced bipartite subgraph that is a path of order \(p\geq6\).
+Deleting its two endpoints leaves a connected set dominating \(P\).
+By Lemma~\ref{lem:gap} and \eqref{eq:core}, some vertex outside \(P\)
+has a nonempty neighborhood on \(P\) contained in those endpoints.
+It must meet both parts of the bipartition by maximality of \(P\).
+If \(p\) were odd, the two endpoints would lie in the same part,
+and the vertex could be added to \(P\) as the closing vertex of an
+induced even cycle, contrary to maximality. Hence \(p\) is even and
+the endpoints lie in different parts. The vertex is adjacent to both
+endpoints and closes an induced odd cycle of order \(p+1\).
+
+If there is an induced even cycle of order at least six, take a
+longest such cycle \(Q\) of order \(c\). For each edge \(uw\) of \(Q\),
+deleting \(u,w\) leaves a connected set dominating \(Q\).
+Lemma~\ref{lem:gap} again gives a vertex outside \(Q\) whose nonempty
+neighborhood on \(Q\) is contained in \(\{u,w\}\).
+It must be adjacent to both, as a single neighbor on a hole would
+be the centre of a claw. Choose these witnesses for the two edges
+incident with one vertex of \(Q\). They are distinct. Together with
+\(Q\) minus that vertex, they induce an odd cycle of order \(c+1\) if
+they are adjacent, or a path of that order if they are nonadjacent.
+In the latter case extend the path to an inclusion-maximal connected
+induced bipartite subgraph. It must be a path since no larger induced
+even cycle exists. The preceding paragraph gives an even longer odd
+cycle.
+
+If there is no induced even cycle of order at least six, extend the
+induced \(P_6\) found above to an inclusion-maximal connected induced
+bipartite subgraph and use the same path argument. In either case a
+longest induced cycle is odd and has order \(\ell\geq7\).
+Finally, any induced \(P_\ell\) would extend to an inclusion-maximal
+connected induced bipartite subgraph that cannot be an even cycle
+by the definition and parity of \(\ell\). The path argument would
+give an odd cycle longer than \(\ell\), a contradiction.
+\end{proof}
+
+Fix a longest induced cycle \(C=c_0c_1\cdots c_{\ell-1}c_0\).
+All subscripts on it are taken modulo \(\ell\).
+We give the attachment argument, which also occurs in the proof of
+Bouquet and Picouleau \cite[Lemma 3.1]{bp}.
+If a vertex outside \(C\) has a neighbor \(c_i\) on \(C\), it must
+also see \(c_{i-1}\) or \(c_{i+1}\), to avoid a claw at \(c_i\).
+The neighborhood on \(C\) has independence number at most two,
+so it has at most four vertices. To see the latter fact, a proper
+subset of a cycle induces a disjoint union of paths, in which five
+or more vertices give an independent set of size at least three.
+All of \(C\) also has an independent set of size at least three.
+If the neighborhood has just two vertices, they are consecutive.
+Replacing one of them by the outside vertex then gives an induced
+\(P_\ell\), which is impossible. Thus an outside vertex meeting \(C\)
+has at least three neighbors on it, including two nonadjacent neighbors.
+Such an outside vertex cannot be adjacent to a vertex with no neighbors
+on \(C\), as that would give a claw. Connectedness now shows that
+\(C\) dominates all of \(G\).
+
+The possible neighborhoods on \(C\) are therefore three consecutive
+vertices, four consecutive vertices, or two separated pairs of
+consecutive vertices. Deleting one vertex from \(C\) gives an induced
+bipartite subgraph of order \(\ell-1\). Deleting any two consecutive
+vertices gives a connected dominating set of order \(\ell-2\), since
+every outside vertex has at least three neighbors on \(C\). Together
+with \eqref{eq:core}, these observations give
+\begin{equation}
+\label{eq:equality}
+ b(G)=\ell-1,\qquad \gc(G)=\ell-2.
+\end{equation}
+
+\section{Two separated pairs force radius at most two}
+
+To describe the attachments, introduce a cycle of positions indexed
+cyclically by \(0,1,\ldots,\ell-1\) and regard \(c_i\) as the edge of
+that cycle with endpoints \(i,i+1\). For a pair \(A=\{a,b\}\) of distinct
+positions, define
+\[
+ E(A)=\{c_{a-1},c_a,c_{b-1},c_b\}.
+\]
+Every allowed neighborhood on \(C\) is \(E(A)\) for some pair \(A\).
+Consecutive positions give three neighbors. Positions at cyclic
+distance two give four consecutive neighbors. Positions at cyclic
+distance at least three give two separated pairs. Call a pair in
+this last case \emph{long} and say it is realized if an outside
+vertex has neighborhood \(E(A)\) on \(C\).
+
+\begin{lemma}
+\label{lem:cross}
+If a long pair is realized, then every long pair is realized.
+\end{lemma}
+
+\begin{proof}
+Two pairs cross if they have four distinct endpoints and the endpoints
+alternate along the cycle of positions. Suppose the long pair
+\(A=\{a,b\}\) is realized by \(x\) and the long pair \(B=\{p,q\}\)
+crosses it. Consider
+\[
+ D=(V(C)\setminus E(B))\cup\{x\}.
+\]
+Deleting \(E(B)\) from \(C\) removes two separated pairs, leaving
+two nonempty paths. Each contains an edge of the cycle of positions
+incident to one of \(a,b\), because \(a,b\) lie on different open arcs
+between \(p,q\). In detail, an open arc between \(p,q\) has at least
+two positions, and its internal edges are exactly the vertices of one
+of the retained paths. Every position of the open arc is incident to
+one of those edges. Thus \(x\) joins the two paths in \(G[D]\).
+Every deleted cycle vertex has a neighbor retained in \(C\), so \(D\)
+dominates \(C\). Its order is \(\ell-3\). By \eqref{eq:equality}
+it fails to dominate some vertex \(w\) outside \(C\). The neighborhood
+of \(w\) on \(C\) must be contained in \(E(B)\). The only allowed
+attachment contained in these two separated pairs is all of \(E(B)\),
+so \(B\) is realized.
+
+It remains to check that long pairs are connected under crossing.
+Write \(m=(\ell-1)/2\); each long pair is \(\{a,a+d\}\) for some
+\(3\leq d\leq m\). The pairs \(\{a,a+d\}\) and
+\(\{a+1,a+d+1\}\) cross, so one realized pair of a given distance
+forces all rotations. For \(3\leq d<m\), the pairs
+\(\{0,d\}\) and \(\{1,d+2\}\) cross, linking distances \(d\) and
+\(d+1\). This proves the claim.
+\end{proof}
+
+\begin{lemma}
+\label{lem:rad}
+If every long pair is realized, every vertex of \(C\) has
+eccentricity at most two in \(G\).
+\end{lemma}
+
+\begin{proof}
+First consider two distinct outside vertices \(x,y\) whose pairs
+share an endpoint \(a\), and suppose the pair of \(y\) is long.
+Both are adjacent to \(c_{a-1},c_a\). The long pair of \(y\) makes it
+nonadjacent to \(c_{a-2},c_{a+1}\). At least one of those two cycle
+vertices is also nonadjacent to \(x\), because the other endpoint of
+the pair of \(x\) cannot be incident to both of the corresponding
+cycle edges. If \(x,y\) were nonadjacent, the missed cycle vertex
+together with \(x,y\) would give three independent neighbors at
+\(c_{a-1}\) or \(c_a\). Hence \(xy\) is an edge.
+
+By rotation, it is enough to consider distances from \(c_0\).
+Associate the pair \(\{j,j+1\}\) to a cycle vertex \(c_j\), and use
+its attachment pair for an outside vertex. Let \(u\neq c_0\).
+If the pair of \(u\) meets \(\{0,1\}\), then \(u\) is adjacent to
+\(c_0\). If the pairs are disjoint and a long pair joins an endpoint
+of \(\{0,1\}\) to an endpoint of the pair of \(u\), take an outside
+vertex realizing that long pair. It is adjacent to \(c_0\), and also
+to \(u\). For \(u\) on \(C\) this follows from the definition of
+\(E(A)\). For \(u\) outside \(C\) it follows from the first paragraph.
+The realizing vertex is distinct from \(u\) because the pairs are disjoint.
+
+In the only remaining case, both endpoints of the pair of \(u\) are
+within cyclic distance two of both \(0\) and \(1\).
+The intersection of these two position neighborhoods is
+\(\{-1,0,1,2\}\) for \(\ell\geq7\). Since the pairs are disjoint, the
+pair of \(u\) is \(\{-1,2\}\). It follows directly from its
+attachment that \(u\) is adjacent to \(c_{-1}\), which is adjacent
+to \(c_0\). This completes the proof.
+\end{proof}
+
+By Lemmas~\ref{lem:cross} and~\ref{lem:rad}, any realization of a
+long pair contradicts \(\rad(G)=3\). Thus no outside vertex has a
+neighborhood on \(C\) consisting of two separated pairs.
+
+\section{The remaining attachments}
+
+Suppose some outside vertex \(x\) has four consecutive neighbors,
+say \(c_0,c_1,c_2,c_3\). Consider the set
+\[
+ D=\bigl(V(C)\setminus\{c_1,c_2,c_{\ell-2},c_{\ell-1}\}\bigr)\cup\{x\}.
+\]
+The retained cycle vertices are \(c_0\) and the path
+\(c_3,\ldots,c_{\ell-3}\). The vertex \(x\) connects them, and
+the retained cycle vertices dominate the two deleted pairs.
+An outside vertex missed by \(D\) would have all its cycle neighbors
+in the two deleted pairs and hence would realize a long pair.
+Thus \(D\) is a connected dominating set of order \(\ell-3\),
+contradicting \eqref{eq:equality}.
+
+Every outside vertex now has exactly three consecutive neighbors
+on \(C\). For each \(i\), let \(X_i\) consist of \(c_i\) and the
+outside vertices with neighbors \(c_{i-1},c_i,c_{i+1}\) on \(C\).
+We show that the \(X_i\) are cliques, consecutive cliques are
+completely joined, and all other pairs are anticomplete.
+Adjacencies involving vertices of \(C\) already have this form.
+
+\paragraph{Within a clique.}
+Two outside vertices in \(X_i\) must be adjacent. Otherwise together
+with \(c_{i-2}\) they form three independent neighbors of \(c_{i-1}\).
+
+\paragraph{Consecutive cliques.}
+If \(x\in X_i\setminus V(C)\) and \(y\in X_{i+1}\setminus V(C)\)
+were nonadjacent, replacing \(c_i,c_{i+1}\) by \(x,y\) in the vertex
+set of \(C\) would give an induced \(P_\ell\). In the retained cycle
+path, only \(c_{i-1}\) sees \(x\) and only \(c_{i+2}\) sees \(y\).
+
+\paragraph{Cliques at cyclic distance at least three.}
+The cycle neighborhoods of two outside vertices in such cliques are
+disjoint. If the vertices were adjacent, either one and the two
+nonadjacent ends of the other's cycle neighborhood would give
+three independent neighbors of the other.
+
+\paragraph{Cliques at cyclic distance two.}
+By rotation and reversal, suppose \(x\in X_1\setminus V(C)\) and
+\(y\in X_3\setminus V(C)\) are adjacent. Let
+\[
+ D=\bigl(V(C)\setminus\{c_1,c_2,c_3,c_{\ell-2},c_{\ell-1}\}\bigr)
+       \cup\{x,y\}.
+\]
+The retained cycle vertices are \(c_0\) and the path
+\(c_4,\ldots,c_{\ell-3}\), joined by \(c_0,x,y,c_4\).
+The vertices \(x,y\) dominate \(c_1,c_2,c_3\), and retained cycle
+vertices dominate \(c_{\ell-2},c_{\ell-1}\). Since \(|D|=\ell-3\),
+some outside vertex \(w\) is not dominated by \(D\).
+Its three consecutive cycle neighbors must all be among the deleted
+vertices, so they are exactly \(c_1,c_2,c_3\).
+But then
+\[
+ y,c_3,w,c_1,c_0,c_{\ell-1},c_{\ell-2},\ldots,c_5
+\]
+is an induced path on \(\ell\) vertices. Indeed \(y\) and \(w\)
+are nonadjacent, and their cycle neighborhoods on the displayed path
+are, respectively, \(\{c_3\}\) and \(\{c_1,c_3\}\).
+This contradicts Lemma~\ref{lem:longest}.
+
+It follows that \(G\) is obtained from \(C\) by replacing each cycle
+vertex by a nonempty clique and joining consecutive cliques completely.
+The distance between vertices in distinct cliques is exactly the cyclic
+distance between their indices. The lower bound follows by projecting
+a path to the cycle, and the upper bound by taking a path along
+consecutive cliques. Since \(\rad(G)=3\), we must have \(\ell=7\).
+Every vertex then has at least two vertices at distance three, one
+in each of two distinct cliques. This contradicts \eqref{eq:core}
+and proves Theorem~\ref{thm:target}. \hfill\qedsymbol
+
+\paragraph{Sharpness.}
+On \(C_7\), we have \(L_s=2\), \(b=6\), \(\Delta(G^2)=4\), and
+\(\rad(G^2)=2\). Both sides of the bound are eight.
+
+\paragraph{Formal verification.}
+The theorem, including the two bounds of DeLaVi\~na and Waller that it
+uses, is formalized in Lean~4 with Mathlib as
+\texttt{Graffiti183.graffiti\_pc\_183}, at
+\url{https://github.com/Jinyuanma/graffiti-pc-183}. The formal proof follows
+the argument above with two simplifications. Lemma~\ref{lem:longest} is
+proved with a longest induced path in place of a maximal connected bipartite
+subgraph: such a path closes into a longer hole, and an even hole yields a
+longer induced path or hole. After every outside vertex is shown to see three
+consecutive vertices of \(C\), the formal proof shows directly that outside
+vertices with centres at cyclic distance at least two are non-adjacent, so
+that every vertex has two vertices of \(C\) at distance three.
+
+\begin{thebibliography}{4}
+\bibitem{wow}
+E. DeLaVi\~na,
+\emph{Written on the Wall II: Conjectures of Graffiti.pc},
+\href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf\#page=107}{Conjecture 183, p. 107}.
+\bibitem{dw}
+E. DeLaVi\~na and B. Waller,
+Spanning trees with many leaves and average distance,
+\emph{Electronic Journal of Combinatorics} \textbf{15} (2008), R33.
+\href{https://doi.org/10.37236/757}{doi:10.37236/757}.
+\bibitem{bp}
+V. Bouquet and C. Picouleau,
+The Minimum Dominating Set problem is polynomial for (claw, \(P_8\))-free graphs,
+\href{https://arxiv.org/abs/2001.07554}{arXiv:2001.07554v2}, 2021.
+\bibitem{notes183}
+\emph{WOWII 183 proof extraction}, public research notes in the
+\href{https://github.com/Kuberwastaken/c5-k4/blob/main/results/expansion/method_v03_183_p1.md}{Kuberwastaken/c5-k4 repository}, August 2026.
+\end{thebibliography}
+
+\end{document}

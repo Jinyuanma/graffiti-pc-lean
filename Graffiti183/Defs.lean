@@ -1,0 +1,57 @@
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Combinatorics.SimpleGraph.Diam
+import Mathlib.Combinatorics.SimpleGraph.Finite
+
+/-!
+# The invariants in Graffiti.pc Conjecture 183
+
+Everything a reader needs to check the *statement* of the main theorem is in
+this file.  The graph `G` is a `SimpleGraph` on a finite vertex type `V`.
+
+* `square G` is the square `G²`: distinct vertices are adjacent when they are
+  joined by a path of length one or two in `G`.
+* `leafCount T` is the number of vertices of degree one in `T`.
+* `maxLeaf G` is `L_s(G)`, the maximum of `leafCount T` over all spanning trees
+  `T ≤ G` (a spanning tree is a subgraph on the same vertex type that is a tree).
+* `InducesBipartite G S` says that the subgraph induced by the vertex set `S`
+  admits a proper two-colouring.
+* `bipNum G` is `b(G)`, the largest order of such a set.
+
+Maximum degree (`SimpleGraph.maxDegree`) and radius (`SimpleGraph.radius`,
+valued in `ℕ∞`) are taken from Mathlib.
+-/
+
+namespace Graffiti183
+
+open Classical
+
+variable {V : Type*}
+
+/-- The square of a graph: distinct vertices at distance one or two are adjacent. -/
+def square (G : SimpleGraph V) : SimpleGraph V where
+  Adj u v := u ≠ v ∧ (G.Adj u v ∨ ∃ w, G.Adj u w ∧ G.Adj w v)
+  symm := by
+    rintro u v ⟨hne, h | ⟨w, hu, hv⟩⟩
+    · exact ⟨hne.symm, Or.inl h.symm⟩
+    · exact ⟨hne.symm, Or.inr ⟨w, hv.symm, hu.symm⟩⟩
+  loopless := fun _ h => h.1 rfl
+
+variable [Fintype V]
+
+/-- The number of leaves (vertices with exactly one neighbour) of a graph. -/
+noncomputable def leafCount (T : SimpleGraph V) : ℕ :=
+  (Finset.univ.filter fun v => ∃! w, T.Adj v w).card
+
+/-- `L_s(G)`: the maximum number of leaves of a spanning tree of `G`. -/
+noncomputable def maxLeaf (G : SimpleGraph V) : ℕ :=
+  (Finset.univ.filter fun T : SimpleGraph V => T ≤ G ∧ T.IsTree).sup leafCount
+
+/-- The set `S` induces a bipartite subgraph of `G`. -/
+def InducesBipartite (G : SimpleGraph V) (S : Finset V) : Prop :=
+  ∃ f : V → Bool, ∀ u ∈ S, ∀ w ∈ S, G.Adj u w → f u ≠ f w
+
+/-- `b(G)`: the maximum order of an induced bipartite subgraph of `G`. -/
+noncomputable def bipNum (G : SimpleGraph V) : ℕ :=
+  (Finset.univ.filter (InducesBipartite G)).sup Finset.card
+
+end Graffiti183
