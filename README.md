@@ -128,9 +128,8 @@ python3 scripts/check183.py 20000
 
 ## Credits and license
 
-The proof and its Lean formalization were developed with **ChatGPT (OpenAI)** and
-**Claude (Anthropic)**. The repository is maintained by
-[Jinyuanma](https://github.com/Jinyuanma). Released under the
+The proof and its Lean formalization are by [Jinyuanma](https://github.com/Jinyuanma),
+working with **GPT-6.2-sol** (OpenAI) and **Claude Opus 5.5** (Anthropic). Released under the
 [Apache License 2.0](LICENSE).
 
 ---
@@ -142,4 +141,4 @@ Lean 的三条标准公理）。形式化把证明里引用的 DeLaViña–Walle
 
 * 要核对**陈述**是否正确，只需读 `Graffiti183/Defs.lean` 和 `Graffiti183/Main.lean`。
 * 要复现检查，运行上面"How to check it yourself"一节的三条命令。
-* 证明由 ChatGPT 与 Claude 合作完成，尚未经过同行评审，欢迎提 issue 指正。
+* 证明与形式化由 Jinyuanma 使用 GPT-6.2-sol 和 Claude Opus 5.5 完成，尚未经过同行评审，欢迎提 issue 指正。
