@@ -1,4 +1,4 @@
-# Graffiti.pc Conjecture 183 — a proof, formalized in Lean 4
+# Graffiti.pc Conjectures 183–185 in Lean 4
 
 [![Lean](https://github.com/Jinyuanma/graffiti-pc-183/actions/workflows/lean.yml/badge.svg)](https://github.com/Jinyuanma/graffiti-pc-183/actions/workflows/lean.yml)
 
@@ -12,23 +12,21 @@ where $L_s(G)$ is the maximum number of leaves of a spanning tree, $b(G)$ is the
 maximum order of an induced bipartite subgraph, and $\Delta(G^2)$, $\mathrm{rad}(G^2)$
 are the maximum degree and the radius of the square of $G$.
 
-This repository contains
+Conjectures **184** and **185** replace the square's radius by its mean distance
+from peripheral vertices and its mean distance over all distinct pairs,
+respectively. The same connected graph on 42 vertices refutes both.
 
-* a written proof: [`paper/graffiti_pc_183_complete_proof.pdf`](paper/graffiti_pc_183_complete_proof.pdf)
-  (LaTeX source alongside), and
-* a complete, `sorry`-free formalization in Lean 4 + Mathlib. The formalization
-  includes the two DeLaViña–Waller bounds that the written proof cites, so it
-  depends only on Lean's three standard axioms.
+The [paper](paper/graffiti_pc_183_complete_proof.pdf)
+([LaTeX source](paper/graffiti_pc_183_complete_proof.tex)) contains all three
+results. Their Lean 4 + Mathlib proofs live together in
+[`Graffiti183/Main.lean`](Graffiti183/Main.lean) and use only
+`propext`, `Classical.choice`, and `Quot.sound`. The formalization of 183 also
+proves the two DeLaViña–Waller bounds used in the paper.
 
-```text
-'Graffiti183.graffiti_pc_183' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
+> **Status.** The results have been checked in Lean and are available for
+> independent review. Issues and corrections are welcome.
 
-> **Status.** The proof has not been peer reviewed. The Lean check is complete, so
-> anyone who wants to trust the result only needs to agree that the *statement* below
-> says what the conjecture says. Issues and corrections are welcome.
-
-## The formal statement
+## The proof of 183
 
 ```lean
 theorem Graffiti183.graffiti_pc_183 {V : Type*} [Fintype V] (G : SimpleGraph V)
@@ -57,6 +55,43 @@ that the definitions behave as intended:
 * `maxLeaf G ≤ n` and `bipNum G ≤ n`;
 * the maximum in `bipNum G` is attained.
 
+## The counterexamples to 184 and 185
+
+Start with a central clique on six vertices paired into three groups. Attach one
+outer clique of order 12 to each pair. Split each outer clique into two halves
+of size six and join each half to its own central vertex. These are all edges
+between the four cliques.
+
+The central clique is a connected dominating set, and every connected dominating
+set needs at least two vertices from each group consisting of a pair and its
+outer clique. Thus the maximum number of leaves is 36. A bipartite induced subgraph can
+use at most two vertices in each clique. An induced four-cycle in the first
+group and one edge in each of the other two outer cliques reach this upper bound
+of eight.
+
+The square's six central vertices are universal. All distinct vertex pairs in
+the square have distance one except for pairs from different outer cliques,
+which have distance two. The periphery consists of the 36 outer vertices.
+
+| Quantity | Conjecture 184 | Conjecture 185 |
+| --- | ---: | ---: |
+| Mean distance in the square | $65/41$ | $431/287$ |
+| Right-hand side of the conjecture | $44 + 7/41$ | $44 + 1/287$ |
+| $L_s+b$ | $44$ | $44$ |
+
+The formal witness uses `Fin 42`. The refutation theorems are
+`Graffiti183.graffiti_pc_184_counterexample` and
+`Graffiti183.graffiti_pc_185_counterexample`. The theorem
+`Graffiti183.graffiti_pc_184_185_common_counterexample` certifies that the same
+graph violates both inequalities.
+
+| Supporting Lean file | Contents |
+| --- | --- |
+| [`CounterexampleGraph.lean`](Graffiti183/CounterexampleGraph.lean) | Graph construction and connectedness |
+| [`CounterexampleLeaves.lean`](Graffiti183/CounterexampleLeaves.lean) | Exact maximum leaf count |
+| [`CounterexampleBipartite.lean`](Graffiti183/CounterexampleBipartite.lean) | Exact bipartite number |
+| [`CounterexampleDistances.lean`](Graffiti183/CounterexampleDistances.lean) | Rational mean definitions and exact square invariants |
+
 ## How to check it yourself
 
 Install [elan](https://github.com/leanprover/elan), then:
@@ -73,11 +108,10 @@ cd graffiti-pc-183 && lake exe cache get && lake build
 lake env lean scripts/Axioms.lean
 ```
 
-The project is pinned to Lean `v4.19.0` and Mathlib `v4.19.0`. The project files build
-in under a minute once the Mathlib cache has been downloaded. GitHub Actions runs the
-same build and the axiom check on every push.
+The project is pinned to Lean `v4.19.0` and Mathlib `v4.19.0`. GitHub Actions
+builds the project and checks the axioms of the proof and the counterexamples.
 
-## How the proof is organised
+## How the proof of 183 is organised
 
 | Step (paper) | Lean file |
 | --- | --- |
@@ -120,7 +154,8 @@ python3 scripts/check183.py 20000
 
 ## References
 
-* E. DeLaViña, *Written on the Wall II: Conjectures of Graffiti.pc*, Conjecture 183.
+* E. DeLaViña, *Written on the Wall II: Conjectures of Graffiti.pc*,
+  [Conjectures 183–185, pp. 107–108](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=107).
 * E. DeLaViña and B. Waller, Spanning trees with many leaves and average distance,
   *Electron. J. Combin.* **15** (2008), R33, [doi:10.37236/757](https://doi.org/10.37236/757).
 * V. Bouquet and C. Picouleau, The Minimum Dominating Set problem is polynomial for
@@ -128,17 +163,16 @@ python3 scripts/check183.py 20000
 
 ## Credits and license
 
-The proof and its Lean formalization are by [Jinyuanma](https://github.com/Jinyuanma),
-working with **GPT-6.2-sol** (OpenAI) and **Claude Opus 5.5** (Anthropic). Released under the
-[Apache License 2.0](LICENSE).
+[Jinyuanma](https://github.com/Jinyuanma) prepared the proof and Lean
+formalization of 183 with **GPT-6.2-sol** (OpenAI) and **Claude Opus 5.5**
+(Anthropic). Jinyuanma prepared the counterexamples and Lean formalizations of
+184 and 185 with **Codex** (OpenAI). [Apache License 2.0](LICENSE).
 
 ---
 
 ### 中文简介
 
-本仓库给出 Graffiti.pc 第 183 号猜想的证明，以及完整的 Lean 4 形式化（无 `sorry`，只依赖
-Lean 的三条标准公理）。形式化把证明里引用的 DeLaViña–Waller 两个界也一并证明了。
-
-* 要核对**陈述**是否正确，只需读 `Graffiti183/Defs.lean` 和 `Graffiti183/Main.lean`。
-* 要复现检查，运行上面"How to check it yourself"一节的三条命令。
-* 证明与形式化由 Jinyuanma 使用 GPT-6.2-sol 和 Claude Opus 5.5 完成，尚未经过同行评审，欢迎提 issue 指正。
+本仓库给出 Graffiti.pc 第 183 号猜想的证明，以及同时推翻第 184、185 号猜想的
+42 顶点反例。三个结果的 Lean 定理集中在 [`Graffiti183/Main.lean`](Graffiti183/Main.lean)，
+只依赖 Lean 的三条标准公理。`lake build` 编译全项目，
+`lake env lean scripts/Axioms.lean` 输出定理所依赖的公理。

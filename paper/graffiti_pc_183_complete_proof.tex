@@ -10,10 +10,10 @@
 \DeclareMathOperator{\dist}{dist}
 \newcommand{\gc}{\gamma_c}
 
-\hypersetup{pdftitle={A proof of Graffiti.pc Conjecture 183}}
-\title{A proof of Graffiti.pc Conjecture 183}
-\author{Jinyuanma\\ \small working with GPT-6.2-sol (OpenAI) and Claude Opus 5.5 (Anthropic)}
-\date{November 27, 2026}
+\hypersetup{pdftitle={Graffiti.pc Conjectures 183, 184, and 185}}
+\title{A proof of Graffiti.pc Conjecture 183\\and counterexamples to Conjectures 184 and 185}
+\author{Jinyuanma\\ \small with GPT-6.2-sol and Codex (OpenAI), and Claude Opus 5.5 (Anthropic)}
+\date{November 28, 2026}
 
 \begin{document}
 \maketitle
@@ -26,6 +26,9 @@ an improvement on the bound of DeLaVi\~na and Waller has radius three
 and a centre with exactly one vertex at distance three. We show that a
 hypothetical counterexample in this case has a dominating odd hole. An
 analysis of the attachments to this hole excludes the counterexample.
+We also construct a connected graph on 42 vertices that refutes both
+Conjecture 184, which uses the mean distance from peripheral vertices,
+and Conjecture 185, which uses the mean distance over all vertex pairs.
 \end{abstract}
 
 \begin{theorem}[Graffiti.pc Conjecture 183]
@@ -397,11 +400,74 @@ consecutive vertices of \(C\), the formal proof shows directly that outside
 vertices with centres at cyclic distance at least two are non-adjacent, so
 that every vertex has two vertices of \(C\) at distance three.
 
+\section{Counterexamples to Conjectures 184 and 185}
+
+Conjectures 184 and 185 \cite{wow} replace \(\rad(G^2)\) in
+Conjecture 183 by \(\overline d(B(G^2),V(G^2))\) and
+\(\overline d(G^2)\), respectively. Here \(\overline d(H)\) averages
+distances over distinct pairs. In \(\overline d(B(H),V(H))\), the first
+vertex ranges over the vertices of maximum eccentricity, again with
+distinct endpoints.
+
+\begin{theorem}
+There is a connected graph on 42 vertices for which
+\[
+\begin{aligned}
+ L_s(G)+b(G)&=44,\\
+ \Delta(G^2)+2\overline d(B(G^2),V(G^2))&=44+\frac7{41},\\
+ \Delta(G^2)+2\overline d(G^2)&=44+\frac1{287}.
+\end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+Take a central clique \(K_6\) with its vertices partitioned into three
+pairs \(\{a_i,b_i\}\), \(i=1,2,3\). Add three disjoint cliques
+\(Q_1,Q_2,Q_3\), each of order 12. Split each \(Q_i\) into two halves.
+Join the vertices of the first half to \(a_i\) and those of the second
+half to \(b_i\). These are all the edges between the four cliques.
+
+The central clique is a connected dominating set. Every connected
+dominating set meets each group \(Q_i\cup\{a_i,b_i\}\) since otherwise
+\(Q_i\) is undominated. It meets each group at a central vertex since
+all edges leaving that group have a central endpoint. If the group
+contains only one vertex of the set, the opposite half of \(Q_i\)
+is undominated. Thus the set has at least two vertices in each group,
+and \(\gamma_c(G)=6\). It follows that \(L_s(G)=42-6=36\).
+
+An induced bipartite subgraph has at most two vertices in each of the
+four cliques. Taking \(a_1,b_1\) and one vertex from each half of \(Q_1\)
+gives an induced \(C_4\). Adding an edge from each of \(Q_2,Q_3\)
+gives a bipartite induced subgraph of order eight, so \(b(G)=8\).
+
+In \(H=G^2\), the six central vertices are adjacent to all the other
+vertices. Pairs within an outer clique are adjacent, and pairs in
+different outer cliques are at distance two. Thus \(\Delta(H)=41\),
+\(\rad(H)=1\), and \(B(H)=Q_1\cup Q_2\cup Q_3\). Each peripheral vertex
+has 24 vertices at distance two. The number of unordered pairs at
+distance two is \(3\cdot 12^2=432\). Hence
+\[
+ \overline d(B(H),V(H))=1+\frac{24}{41}=\frac{65}{41},\qquad
+ \overline d(H)=1+\frac{432}{\binom{42}{2}}=\frac{431}{287}.
+\]
+Substitution gives the claimed values.
+\end{proof}
+
+With equal outer clique orders \(m\geq2\) and any nonempty split of each
+outer clique, the same argument gives \(L_s+b=n+2\), \(n=3m+6\).
+The two averages are \(1+2m/(3m+5)\) and
+\(1+6m^2/((3m+6)(3m+5))\). They exceed \(3/2\) for \(m\geq6\)
+and \(m\geq12\), respectively.
+
+All three results are formalized in \path{Graffiti183/Main.lean}.
+
+\enlargethispage{2\baselineskip}
 \begin{thebibliography}{4}
+\setlength{\itemsep}{0pt}
 \bibitem{wow}
 E. DeLaVi\~na,
 \emph{Written on the Wall II: Conjectures of Graffiti.pc},
-\href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf\#page=107}{Conjecture 183, p. 107}.
+\href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf\#page=107}{Conjectures 183--185, pp. 107--108}.
 \bibitem{dw}
 E. DeLaVi\~na and B. Waller,
 Spanning trees with many leaves and average distance,
