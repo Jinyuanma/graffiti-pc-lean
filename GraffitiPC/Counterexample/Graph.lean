@@ -3,9 +3,9 @@ import GraffitiPC.Defs
 /-!
 # A common counterexample to Graffiti.pc 184 and 185
 
-Vertices 0 through 5 form the central clique. Vertices 6 through 41 form
-three disjoint cliques of order 12. Each outer clique has two halves of
-order 6, and every vertex in a half has exactly one central neighbour,
+Vertices 0 through 5 form the central clique. Vertices 6 through 53 form
+three disjoint cliques of order 16. Each outer clique has two halves of
+order 8, and every vertex in a half has exactly one central neighbour,
 the connector assigned to that half.
 -/
 
@@ -13,8 +13,8 @@ namespace GraffitiPC.Counterexample
 
 open SimpleGraph
 
-/-- The 42 labelled vertices of the counterexample. -/
-abbrev V := Fin 42
+/-- The 54 labelled vertices of the counterexample. -/
+abbrev V := Fin 54
 
 /-- Whether a vertex is in the central clique. -/
 def core (v : V) : Prop := v.val < 6
@@ -22,10 +22,10 @@ def core (v : V) : Prop := v.val < 6
 instance (v : V) : Decidable (core v) := inferInstanceAs (Decidable (v.val < 6))
 
 /-- The outer clique of an outer vertex, numbered from 0 to 2. -/
-def group (v : V) : ℕ := (v.val - 6) / 12
+def group (v : V) : ℕ := (v.val - 6) / 16
 
 /-- The label of the central connector of an outer vertex. -/
-def connector (v : V) : ℕ := (v.val - 6) / 6
+def connector (v : V) : ℕ := (v.val - 6) / 8
 
 theorem connector_lt_six (v : V) : connector v < 6 := by
   have := v.isLt

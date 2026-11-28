@@ -115,7 +115,7 @@ private theorem periphery_square :
         · omega
         · split <;> omega
       exact_mod_cast hcode
-    · have h : (square graph).edist (6 : V) 18 = 2 := by
+    · have h : (square graph).edist (6 : V) 22 = 2 := by
         rw [edist_eq_distCode]
         decide
       rw [← h]
@@ -134,12 +134,12 @@ private theorem periphery_square :
     exact (by decide : ¬ (2 : ℕ∞) ≤ 1) h
   · have h : ∃ v : V, distCode u v = 2 := by
       by_cases hg : group u = 0
-      · refine ⟨18, ?_⟩
-        have h18 : group (18 : V) = 1 := by decide
-        have hne : u ≠ 18 := fun h => by rw [h, h18] at hg; omega
-        have h18_outer : ¬ (18 : V).val < 6 := by decide
+      · refine ⟨22, ?_⟩
+        have h22 : group (22 : V) = 1 := by decide
+        have hne : u ≠ 22 := fun h => by rw [h, h22] at hg; omega
+        have h22_outer : ¬ (22 : V).val < 6 := by decide
         rw [distCode, if_neg hne, if_neg]
-        simp [hu, h18_outer, h18, hg]
+        simp [hu, h22_outer, h22, hg]
       · refine ⟨6, ?_⟩
         have h6 : group (6 : V) = 0 := by decide
         have hne : u ≠ 6 := fun h => hg (h ▸ h6)
@@ -153,14 +153,14 @@ private theorem periphery_square :
     have hle : (square graph).eccent u ≤ 2 := hdiam ▸ SimpleGraph.eccent_le_ediam
     simp [hu, le_antisymm hle h2]
 
-/-- The square has maximum degree 41, attained at a central vertex. -/
-theorem square_maxDegree : (square graph).maxDegree = 41 := by
+/-- The square has maximum degree 53, attained at a central vertex. -/
+theorem square_maxDegree : (square graph).maxDegree = 53 := by
   classical
   have h0 : (square graph).neighborFinset (0 : V) = Finset.univ.erase 0 := by
     ext v
     simp [SimpleGraph.mem_neighborFinset, square_adj_iff_core_or_same_group, core, ne_comm]
-  have hdeg : (square graph).degree (0 : V) = 41 := by
-    change ((square graph).neighborFinset (0 : V)).card = 41
+  have hdeg : (square graph).degree (0 : V) = 53 := by
+    change ((square graph).neighborFinset (0 : V)).card = 53
     rw [h0, Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin]
   have hlo := (square graph).degree_le_maxDegree (0 : V)
   have hhi := (square graph).maxDegree_lt_card_verts
@@ -169,26 +169,49 @@ theorem square_maxDegree : (square graph).maxDegree = 41 := by
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-/-- The mean distance over ordered pairs of distinct vertices of the square. -/
-theorem square_averageDistance : averageDistance (square graph) = 431 / 287 := by
-  have hs : (∑ u : V, ∑ v : V, distCode u v) = 2586 := by decide
-  unfold averageDistance
+/-- The sum of all distances in the square. -/
+private theorem sum_dist : (∑ u : V, ∑ v : V, (square graph).dist u v) = 4398 := by
   simp_rw [dist_eq_distCode]
-  rw [hs, Fintype.card_fin]
-  norm_num
+  decide
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
+/-- The sum of the distances from the peripheral vertices of the square. -/
+private theorem sum_dist_periphery :
+    (∑ u ∈ periphery (square graph), ∑ v : V, (square graph).dist u v) = 4080 := by
+  rw [periphery_square]
+  simp_rw [dist_eq_distCode]
+  decide
+
+private theorem card_periphery : (periphery (square graph)).card = 48 := by
+  rw [periphery_square]
+  decide
+
+/-- The mean distance over ordered pairs of distinct vertices of the square. -/
+theorem square_averageDistance : averageDistance (square graph) = 733 / 477 := by
+  unfold averageDistance
+  rw [sum_dist, Fintype.card_fin]
+  norm_num
+
+/-- The mean distance over all ordered pairs of vertices of the square. -/
+theorem square_averageDistanceWithSelf :
+    averageDistanceWithSelf (square graph) = 733 / 486 := by
+  unfold averageDistanceWithSelf
+  rw [sum_dist, Fintype.card_fin]
+  norm_num
+
 /-- The mean distance over ordered distinct pairs starting at a peripheral vertex. -/
 theorem square_peripheryAverageDistance :
-    peripheryAverageDistance (square graph) = 65 / 41 := by
-  have hs : (∑ u ∈ (Finset.univ.filter fun v : V => ¬ v.val < 6), ∑ v : V, distCode u v) =
-      2340 := by decide
-  have hc : (Finset.univ.filter fun v : V => ¬ v.val < 6).card = 36 := by decide
+    peripheryAverageDistance (square graph) = 85 / 53 := by
   unfold peripheryAverageDistance
-  rw [periphery_square, hc]
-  simp_rw [dist_eq_distCode]
-  rw [hs, Fintype.card_fin]
+  rw [sum_dist_periphery, card_periphery, Fintype.card_fin]
+  norm_num
+
+/-- The mean distance over ordered pairs starting at a peripheral vertex, self-pairs included. -/
+theorem square_peripheryAverageDistanceWithSelf :
+    peripheryAverageDistanceWithSelf (square graph) = 85 / 54 := by
+  unfold peripheryAverageDistanceWithSelf
+  rw [sum_dist_periphery, card_periphery, Fintype.card_fin]
   norm_num
 
 end Counterexample

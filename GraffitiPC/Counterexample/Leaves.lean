@@ -91,22 +91,22 @@ private theorem nonLeafSet_isCDS {W : Type*} [Fintype W] {G T : SimpleGraph W}
 private def branch (v : V) : ℕ := if core v then v.val / 2 else group v
 
 private def halfRepresentative (i : Fin 3) (j : Fin 2) : V :=
-  ⟨6 + 12 * i.val + 6 * j.val, by have := i.isLt; have := j.isLt; omega⟩
+  ⟨6 + 16 * i.val + 8 * j.val, by have := i.isLt; have := j.isLt; omega⟩
 
 private theorem halfRepresentative_outer (i : Fin 3) (j : Fin 2) :
     ¬ core (halfRepresentative i j) := by
-  change ¬ 6 + 12 * i.val + 6 * j.val < 6
+  change ¬ 6 + 16 * i.val + 8 * j.val < 6
   omega
 
 private theorem halfRepresentative_group (i : Fin 3) (j : Fin 2) :
     group (halfRepresentative i j) = i.val := by
   have := j.isLt
-  change (6 + 12 * i.val + 6 * j.val - 6) / 12 = i.val
+  change (6 + 16 * i.val + 8 * j.val - 6) / 16 = i.val
   omega
 
 private theorem halfRepresentative_connector (i : Fin 3) (j : Fin 2) :
     connector (halfRepresentative i j) = 2 * i.val + j.val := by
-  change (6 + 12 * i.val + 6 * j.val - 6) / 6 = 2 * i.val + j.val
+  change (6 + 16 * i.val + 8 * j.val - 6) / 8 = 2 * i.val + j.val
   omega
 
 private theorem branch_of_outer {v : V} (h : ¬ core v) : branch v = group v := by
@@ -253,8 +253,8 @@ private theorem maxLeaf_le_of_cds_card_lower_bound {W : Type*} [Fintype W]
   unfold leafCount
   omega
 
-/-- The maximum number of leaves of a spanning tree of the witness is exactly 36. -/
-theorem maxLeaf_graph : maxLeaf graph = 36 := by
+/-- The maximum number of leaves of a spanning tree of the witness is exactly 48. -/
+theorem maxLeaf_graph : maxLeaf graph = 48 := by
   apply Nat.le_antisymm
   · exact maxLeaf_le_of_cds_card_lower_bound (by decide) (fun _ => six_le_cds_card)
   · have h := le_maxLeaf_of_cds (by decide : 2 ≤ Fintype.card V) centralSet_isCDS

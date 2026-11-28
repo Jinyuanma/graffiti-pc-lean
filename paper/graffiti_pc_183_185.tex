@@ -24,8 +24,9 @@ We resolve three graph inequalities from DeLaVi\~na's \emph{Written on
 the Wall II}. We prove Conjecture 183, whose bound uses the radius of a
 graph square. We refute Conjecture 184, whose bound uses the mean distance
 from peripheral vertices, and Conjecture 185, whose bound uses the mean
-distance over all distinct vertex pairs. A single graph on 42 vertices
-violates both mean-distance inequalities. All three results are formalized
+distance over all distinct vertex pairs. A single graph on 54 vertices
+violates both mean-distance inequalities, whether or not each vertex is
+also paired with itself in the means. All three results are formalized
 in Lean~4 with Mathlib.
 \end{abstract}
 
@@ -424,11 +425,11 @@ Conjecture 184 is false.
 \begin{proof}
 For the graph \(G_*\) from Appendix~\ref{sec:common},
 \[
- L_s(G_*)+b(G_*)=44,\qquad \Delta(G_*^2)=41,\qquad \overline d(B(G_*^2),V(G_*^2))=65/41.
+ L_s(G_*)+b(G_*)=56,\qquad \Delta(G_*^2)=53,\qquad \overline d(B(G_*^2),V(G_*^2))=85/53.
 \]
 The conjectured lower bound is
 \[
- 41+2(65/41)=44+7/41>44.\qedhere
+ 53+2(85/53)=56+11/53>56.\qedhere
 \]
 \end{proof}
 
@@ -453,16 +454,24 @@ Conjecture 185 is false.
 \begin{proof}
 For the graph \(G_*\) from Appendix~\ref{sec:common},
 \[
- L_s(G_*)+b(G_*)=44,\qquad \Delta(G_*^2)=41,\qquad \overline d(G_*^2)=431/287.
+ L_s(G_*)+b(G_*)=56,\qquad \Delta(G_*^2)=53,\qquad \overline d(G_*^2)=733/477.
 \]
 The conjectured lower bound is
 \[
- 41+2(431/287)=44+1/287>44.\qedhere
+ 53+2(733/477)=56+35/477>56.\qedhere
 \]
 \end{proof}
 
 \paragraph{Formal verification.}
 \path{GraffitiPC.graffiti_pc_185_counterexample}.
+
+\paragraph{Self-pairs.}
+If the means are instead taken over all ordered pairs, so that each vertex
+is also paired with itself at distance zero, the two means for \(G_*\) become
+\(85/54\) and \(733/486\). The conjectured lower bounds are then
+\(56+4/27\) and \(56+4/243\), so both conjectures still fail. Lean
+checks this as \path{GraffitiPC.graffiti_pc_184_counterexample_with_self}
+and \path{GraffitiPC.graffiti_pc_185_counterexample_with_self}.
 
 \clearpage
 \appendix
@@ -471,10 +480,10 @@ The conjectured lower bound is
 
 Take a central clique \(K_6\) with its vertices partitioned into three
 pairs \(\{a_i,b_i\}\), \(i=1,2,3\). Add three disjoint cliques
-\(Q_1,Q_2,Q_3\), each of order 12. Split each \(Q_i\) into two halves.
+\(Q_1,Q_2,Q_3\), each of order 16. Split each \(Q_i\) into two halves.
 Join the vertices of the first half to \(a_i\) and those of the second
 half to \(b_i\). These are all the edges between the four cliques.
-Denote the resulting connected graph on 42 vertices by \(G_*\).
+Denote the resulting connected graph on 54 vertices by \(G_*\).
 
 The central clique is a connected dominating set. Every connected
 dominating set meets each group \(Q_i\cup\{a_i,b_i\}\) since otherwise
@@ -482,7 +491,7 @@ dominating set meets each group \(Q_i\cup\{a_i,b_i\}\) since otherwise
 all edges leaving that group have a central endpoint. If the group
 contains only one vertex of the set, the opposite half of \(Q_i\)
 is undominated. Thus the set has at least two vertices in each group,
-and \(\gamma_c(G_*)=6\). It follows that \(L_s(G_*)=42-6=36\).
+and \(\gamma_c(G_*)=6\). It follows that \(L_s(G_*)=54-6=48\).
 
 An induced bipartite subgraph has at most two vertices in each of the
 four cliques. Taking \(a_1,b_1\) and one vertex from each half of \(Q_1\)
@@ -492,20 +501,23 @@ gives a bipartite induced subgraph of order eight, so \(b(G_*)=8\).
 In \(H=G_*^2\), the six central vertices are adjacent to all the other
 vertices, and so are any two vertices within the same outer clique.
 Vertices in distinct outer cliques are neither adjacent in \(G_*\)
-nor share a neighbor there, so their distance in \(H\) is two. Thus \(\Delta(H)=41\),
+nor share a neighbor there, so their distance in \(H\) is two. Thus \(\Delta(H)=53\),
 \(\rad(H)=1\), and \(B(H)=Q_1\cup Q_2\cup Q_3\). Each peripheral vertex
-has 24 vertices at distance two. The number of unordered pairs at
-distance two is \(3\cdot 12^2=432\). Hence
+has 32 vertices at distance two. The number of unordered pairs at
+distance two is \(3\cdot 16^2=768\). Hence
 \[
- \overline d(B(H),V(H))=1+\frac{24}{41}=\frac{65}{41},\qquad
- \overline d(H)=1+\frac{432}{\binom{42}{2}}=\frac{431}{287}.
+ \overline d(B(H),V(H))=1+\frac{32}{53}=\frac{85}{53},\qquad
+ \overline d(H)=1+\frac{768}{\binom{54}{2}}=\frac{733}{477}.
 \]
 
 With equal outer clique orders \(m\geq2\) and any nonempty split of each
 outer clique, the same argument gives \(L_s+b=n+2\), \(n=3m+6\).
 The two averages are \(1+2m/(3m+5)\) and
 \(1+6m^2/((3m+6)(3m+5))\). They exceed \(3/2\) for \(m\geq6\)
-and \(m\geq12\), respectively.
+and \(m\geq12\), respectively. With self-pairs included, the averages are
+\((n-1+2m)/n\) and \((n(n-1)+6m^2)/n^2\); they exceed \(3/2\) for \(m\geq9\)
+and \(m\geq16\), respectively. The choice \(m=16\) therefore refutes both
+conjectures under either convention.
 
 \begin{thebibliography}{4}
 \setlength{\itemsep}{0pt}

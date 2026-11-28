@@ -5,8 +5,12 @@ import GraffitiPC
 #check @GraffitiPC.graffiti_pc_183
 #check @GraffitiPC.graffiti_pc_184_counterexample
 #check @GraffitiPC.graffiti_pc_185_counterexample
+#check @GraffitiPC.graffiti_pc_184_counterexample_with_self
+#check @GraffitiPC.graffiti_pc_185_counterexample_with_self
 
 #print axioms GraffitiPC.graffiti_pc_183
 #print axioms GraffitiPC.graffiti_pc_184_185_common_counterexample
 #print axioms GraffitiPC.graffiti_pc_184_counterexample
 #print axioms GraffitiPC.graffiti_pc_185_counterexample
+#print axioms GraffitiPC.graffiti_pc_184_counterexample_with_self
+#print axioms GraffitiPC.graffiti_pc_185_counterexample_with_self

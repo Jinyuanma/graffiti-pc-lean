@@ -20,9 +20,13 @@ this file.  The graph `G` is a `SimpleGraph` on a finite vertex type `V`.
 * `averageDistance G` averages the distances over ordered pairs of distinct vertices.
 * `peripheryAverageDistance G` restricts the first endpoint to the graph periphery,
   the vertices of maximum eccentricity.
+* `averageDistanceWithSelf G` and `peripheryAverageDistanceWithSelf G` are the same
+  averages with each vertex also paired with itself.
 
 In both averages, the diagonal contributes zero to the numerator and is excluded
-from the denominator.
+from the denominator.  The variants `averageDistanceWithSelf` and
+`peripheryAverageDistanceWithSelf` instead keep the diagonal in the denominator,
+so each vertex is also paired with itself at distance zero.
 
 Maximum degree (`SimpleGraph.maxDegree`) and radius (`SimpleGraph.radius`,
 valued in `ℕ∞`) are taken from Mathlib.
@@ -79,5 +83,15 @@ noncomputable def periphery (G : SimpleGraph W) : Finset W := by
 noncomputable def peripheryAverageDistance (G : SimpleGraph W) : ℚ :=
   ((∑ u ∈ periphery G, ∑ v : W, G.dist u v : ℕ) : ℚ) /
     ((periphery G).card * (Fintype.card W - 1) : ℕ)
+
+/-- The average distance over all ordered pairs, including each vertex paired with itself. -/
+noncomputable def averageDistanceWithSelf (G : SimpleGraph W) : ℚ :=
+  ((∑ u : W, ∑ v : W, G.dist u v : ℕ) : ℚ) / (Fintype.card W * Fintype.card W : ℕ)
+
+/-- The average distance over ordered pairs whose first vertex is peripheral,
+including each peripheral vertex paired with itself. -/
+noncomputable def peripheryAverageDistanceWithSelf (G : SimpleGraph W) : ℚ :=
+  ((∑ u ∈ periphery G, ∑ v : W, G.dist u v : ℕ) : ℚ) /
+    ((periphery G).card * Fintype.card W : ℕ)
 
 end GraffitiPC

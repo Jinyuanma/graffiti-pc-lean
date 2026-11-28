@@ -40,11 +40,11 @@ private theorem card_le_eight {S : Finset V} (hS : InducesBipartite graph S) : S
   simpa using Finset.card_le_card_of_injOn label (t := Finset.univ)
     (fun _ _ => Finset.mem_univ _) hinj
 
-/-- The first two core vertices and vertices (6,12) form the four-cycle. -/
-private def bipartiteWitness : Finset V := {0, 1, 6, 12, 18, 19, 30, 31}
+/-- The first two core vertices and vertices (6,14) form the four-cycle. -/
+private def bipartiteWitness : Finset V := {0, 1, 6, 14, 22, 23, 38, 39}
 
 private def witnessColour (v : V) : Bool :=
-  decide (v ∈ ({1, 6, 19, 31} : Finset V))
+  decide (v ∈ ({1, 6, 23, 39} : Finset V))
 
 /-- The maximum induced bipartite subgraph has exactly eight vertices. -/
 theorem bipNum_graph : bipNum graph = 8 := by
