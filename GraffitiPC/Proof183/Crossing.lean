@@ -3,7 +3,7 @@ import Lean.Elab.Tactic.Omega
 /-! The odd-hole proof uses an ordered pair of positions to specify an attachment.
 The crossing closure of any realized long pair contains every long pair. -/
 
-namespace Graffiti183
+namespace GraffitiPC
 
 /-- The two cyclic arcs between the ordered positions have at least three edges. -/
 def LongPair (n a b : Nat) : Prop :=
@@ -86,4 +86,4 @@ theorem allLongPairsOfCrossingClosure {n : Nat} (R : Nat → Nat → Prop)
   intro p q hpq
   exact (row hpq).mpr ((row hab).mp hr)
 
-end Graffiti183
+end GraffitiPC

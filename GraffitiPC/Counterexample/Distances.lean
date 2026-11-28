@@ -1,36 +1,17 @@
-import Graffiti183.CounterexampleGraph
-import Graffiti183.SquareMetric
+import GraffitiPC.Counterexample.Graph
+import GraffitiPC.SquareMetric
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.NormNum
 
 /-!
 # Distance calculations for the counterexample to Graffiti.pc 184 and 185
 
-We define both means using ordered pairs and Mathlib graph distance. Including
-diagonal entries in the numerator does not change the sum, since their
-distance is zero. The denominator counts only pairs of distinct vertices.
+The mean distances are computed from the square's distance matrix.
 -/
 
 open scoped BigOperators
 
-namespace Graffiti183
-
-variable {W : Type*} [Fintype W]
-
-/-- The average distance over all ordered pairs of distinct vertices. -/
-noncomputable def averageDistance (G : SimpleGraph W) : ℚ :=
-  ((∑ u : W, ∑ v : W, G.dist u v : ℕ) : ℚ) /
-    (Fintype.card W * (Fintype.card W - 1) : ℕ)
-
-/-- The vertices of maximum eccentricity. -/
-noncomputable def periphery (G : SimpleGraph W) : Finset W := by
-  classical
-  exact Finset.univ.filter fun u => G.eccent u = G.ediam
-
-/-- The average distance over ordered distinct pairs whose first vertex is peripheral. -/
-noncomputable def peripheryAverageDistance (G : SimpleGraph W) : ℚ :=
-  ((∑ u ∈ periphery G, ∑ v : W, G.dist u v : ℕ) : ℚ) /
-    ((periphery G).card * (Fintype.card W - 1) : ℕ)
+namespace GraffitiPC
 
 namespace Counterexample
 
@@ -211,4 +192,4 @@ theorem square_peripheryAverageDistance :
   norm_num
 
 end Counterexample
-end Graffiti183
+end GraffitiPC

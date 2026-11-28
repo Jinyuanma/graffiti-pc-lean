@@ -1,5 +1,5 @@
-import Graffiti183.Bfs
-import Graffiti183.Tree
+import GraffitiPC.Proof183.Bfs
+import GraffitiPC.Tree
 
 /-!
 # Growing bipartite sets (DeLaViña–Waller)
@@ -14,7 +14,7 @@ and the induced-claw case of their Theorem 5 (`gap_two_of_claw`, i.e.
 `L_s + b ≥ n + 2`).
 -/
 
-namespace Graffiti183
+namespace GraffitiPC
 
 set_option linter.unusedSectionVars false
 
@@ -358,4 +358,4 @@ theorem gap_two_of_claw (hG : G.Connected) (hclaw : HasClaw G) : Gap G 2 := by
     revert e₁₂ e₁₃; cases f y₁ <;> cases f y₂ <;> cases f y₃ <;> simp
   exact pick y₂ y₃ hy₂ hy₃ hy₂c hy₃c d₂₃ e₂₃ hp₂ hp₃
 
-end Graffiti183
+end GraffitiPC

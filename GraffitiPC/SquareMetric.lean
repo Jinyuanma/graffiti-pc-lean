@@ -1,9 +1,21 @@
-import Graffiti183.Attachments
-import Graffiti183.Defs
+import GraffitiPC.Defs
 
-namespace Graffiti183
+namespace GraffitiPC
 
 variable {V : Type*} {G : SimpleGraph V}
+
+/-- A relation expressing distance at most two without requiring connectedness. -/
+def WithinTwo (G : SimpleGraph V) (u v : V) : Prop :=
+  u = v ∨ G.Adj u v ∨ ∃ w, G.Adj u w ∧ G.Adj w v
+
+theorem dist_le_two_of_withinTwo {u v : V} (h : WithinTwo G u v) :
+    G.dist u v ≤ 2 := by
+  rcases h with rfl | h | ⟨w, huw, hwv⟩
+  · rw [SimpleGraph.dist_self]
+    decide
+  · rw [SimpleGraph.dist_eq_one_iff_adj.mpr h]
+    decide
+  · exact G.dist_le (SimpleGraph.Walk.cons huw (SimpleGraph.Walk.cons hwv SimpleGraph.Walk.nil))
 
 theorem le_square (G : SimpleGraph V) : G ≤ square G :=
   fun _ _ h => ⟨h.ne, Or.inl h⟩
@@ -93,4 +105,4 @@ theorem geodesic_vertex_dist (hG : G.Connected) {u v : V} (p : G.Walk u v)
   have tri := hG.dist_triangle (u := u) (v := p.getVert i) (w := v)
   omega
 
-end Graffiti183
+end GraffitiPC

@@ -1,5 +1,5 @@
-import Graffiti183.Extend
-import Graffiti183.Attachments
+import GraffitiPC.Proof183.Extend
+import GraffitiPC.Proof183.Attachments
 
 /-!
 # Induced paths and induced cycles
@@ -11,7 +11,7 @@ lemma forces vertices attached only to the ends of a path or to one edge of an
 even cycle; this is the engine of Lemma 3 of the paper.
 -/
 
-namespace Graffiti183
+namespace GraffitiPC
 
 set_option linter.unusedSectionVars false
 
@@ -483,4 +483,4 @@ theorem Cyc.even_grow (hG : G.Connected) (hgap : ¬ Gap G 2) (hcf : ClawFree G) 
       exact ⟨fun h => absurd h hab, fun h => by omega⟩
     exact gadj hi hj h1 h2
 
-end Graffiti183
+end GraffitiPC

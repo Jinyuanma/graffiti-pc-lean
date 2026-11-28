@@ -1,8 +1,9 @@
-import Graffiti183.IndexGeometry
+import GraffitiPC.SquareMetric
+import GraffitiPC.Proof183.IndexGeometry
 import Mathlib.Combinatorics.SimpleGraph.Metric
 import Mathlib.Combinatorics.SimpleGraph.Finite
 
-namespace Graffiti183
+namespace GraffitiPC
 
 variable {V : Type*}
 
@@ -32,19 +33,6 @@ def Hole.AllAttachments (C : Hole G n) : Prop :=
 def ClawFree (G : SimpleGraph V) : Prop :=
   ∀ ⦃r a b c⦄, a ≠ b → a ≠ c → b ≠ c → G.Adj r a → G.Adj r b → G.Adj r c →
     G.Adj a b ∨ G.Adj a c ∨ G.Adj b c
-
-/-- A relation expressing distance at most two without requiring connectedness. -/
-def WithinTwo (G : SimpleGraph V) (u v : V) : Prop :=
-  u = v ∨ G.Adj u v ∨ ∃ w, G.Adj u w ∧ G.Adj w v
-
-theorem dist_le_two_of_withinTwo {u v : V} (h : WithinTwo G u v) :
-    G.dist u v ≤ 2 := by
-  rcases h with rfl | h | ⟨w, huw, hwv⟩
-  · rw [SimpleGraph.dist_self]
-    decide
-  · rw [SimpleGraph.dist_eq_one_iff_adj.mpr h]
-    decide
-  · exact G.dist_le (SimpleGraph.Walk.cons huw (SimpleGraph.Walk.cons hwv SimpleGraph.Walk.nil))
 
 private theorem touches_at_shared {a b s i : Nat} (hs : s = a ∨ s = b)
     (hi : Incident n s i) : Touches n a b i := by
@@ -169,4 +157,4 @@ theorem Hole.withinTwo_of_all_long (C : Hole G n) (hf : ClawFree G)
   · exact Or.inr (Or.inl (eu.symm ▸ edge))
   · exact Or.inr (Or.inr ⟨C.vertex b,edge,eu.symm⟩)
 
-end Graffiti183
+end GraffitiPC

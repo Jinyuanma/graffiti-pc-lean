@@ -1,4 +1,4 @@
-import Graffiti183.Paths
+import GraffitiPC.Proof183.Paths
 
 /-!
 # Neighbourhoods on a long hole (index arithmetic)
@@ -15,7 +15,7 @@ pair of positions `{a, b}` (three consecutive, four consecutive, or two
 separated pairs of consecutive positions).
 -/
 
-namespace Graffiti183
+namespace GraffitiPC
 
 theorem exists_succ {n i : ℕ} (hi : i < n) : ∃ s < n, i + 1 = s ∨ (s = 0 ∧ i + 1 = n) := by
   by_cases h : i + 1 < n
@@ -168,4 +168,4 @@ theorem classify {n : ℕ} (hn : 7 ≤ n) (N : ℕ → Prop)
       have : t = j ∨ t = s1 ∨ t = K ∨ t = K1 := by omega
       rcases this with h | h | h | h <;> rw [h] <;> assumption
 
-end Graffiti183
+end GraffitiPC

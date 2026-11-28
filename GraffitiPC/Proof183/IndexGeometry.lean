@@ -1,6 +1,6 @@
-import Graffiti183.Crossing
+import GraffitiPC.Proof183.Crossing
 
-namespace Graffiti183
+namespace GraffitiPC
 
 /-- Edge `i` has endpoints `i` and its cyclic successor. -/
 def Incident (n a i : Nat) : Prop :=
@@ -149,9 +149,9 @@ theorem no_long_pair_to_first_edge {n a b : Nat} (hn : 7 ≤ n) (hab : a < b)
   unfold LongPair at *
   omega
 
-end Graffiti183
+end GraffitiPC
 
-namespace Graffiti183
+namespace GraffitiPC
 
 theorem edges_with_common_position {n s i j : Nat} (hi : i < n) (hj : j < n)
     (hne : i ≠ j) (h : Incident n s i) (h' : Incident n s j) :
@@ -159,4 +159,4 @@ theorem edges_with_common_position {n s i j : Nat} (hi : i < n) (hj : j < n)
   unfold Incident CycleAdjacent at *
   omega
 
-end Graffiti183
+end GraffitiPC

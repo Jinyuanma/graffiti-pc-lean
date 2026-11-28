@@ -1,4 +1,4 @@
-import Graffiti183.Defs
+import GraffitiPC.Defs
 
 /-!
 # Connected sets, domination and the leaf/bipartite gap
@@ -10,7 +10,7 @@ induced bipartite set is larger by at least `k` than some connected dominating
 set; by the spanning tree lemma this gives `L_s + b ≥ n + k`.
 -/
 
-namespace Graffiti183
+namespace GraffitiPC
 
 set_option linter.unusedSectionVars false
 
@@ -187,4 +187,4 @@ theorem exists_adj_of_connected (hG : G.Connected) (hn : 2 ≤ Fintype.card V) (
   | nil => exact absurd rfl hw
   | cons h _ => exact ⟨_, h⟩
 
-end Graffiti183
+end GraffitiPC

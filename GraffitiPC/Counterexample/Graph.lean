@@ -1,4 +1,4 @@
-import Graffiti183.Defs
+import GraffitiPC.Defs
 
 /-!
 # A common counterexample to Graffiti.pc 184 and 185
@@ -9,7 +9,7 @@ order 6, and every vertex in a half has exactly one central neighbour,
 the connector assigned to that half.
 -/
 
-namespace Graffiti183.Counterexample
+namespace GraffitiPC.Counterexample
 
 open SimpleGraph
 
@@ -97,4 +97,4 @@ theorem graph_connected : graph.Connected := by
     · exact (adj_parent hv).reachable.trans (hcore (parent v) (core_parent v))
   exact { preconnected := fun u v => (hreach u).trans (hreach v).symm, nonempty := ⟨0⟩ }
 
-end Graffiti183.Counterexample
+end GraffitiPC.Counterexample

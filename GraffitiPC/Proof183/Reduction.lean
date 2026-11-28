@@ -1,5 +1,5 @@
-import Graffiti183.Extend
-import Graffiti183.SquareMetric
+import GraffitiPC.Proof183.Extend
+import GraffitiPC.SquareMetric
 
 /-!
 # The distance reduction (Section 1 of the paper)
@@ -9,10 +9,10 @@ has `Δ(G²) = n - 1 - s`, where `s` counts vertices at distance at least three
 from `v`.  The bounds `n + 1` and `n + 2` (with an induced claw) settle every
 case except: `G` claw-free, `rad(G) = 3`, `v` has exactly one vertex at
 distance at least three, and there is no gap of two.  That case is the
-hypothesis `Core` below, refuted in `Graffiti183.Core`.
+hypothesis `CoreCase` below, refuted in `GraffitiPC.Proof183.Final`.
 -/
 
-namespace Graffiti183
+namespace GraffitiPC
 
 set_option linter.unusedSectionVars false
 
@@ -177,4 +177,4 @@ theorem bound_of_not_core (hG : G.Connected) (hn : 2 ≤ Fintype.card V)
     _ = (((square G).maxDegree + 2 * ((r + 1) / 2) : ℕ) : ℕ∞) := by norm_cast
     _ ≤ (maxLeaf G + bipNum G : ℕ) := by exact_mod_cast key
 
-end Graffiti183
+end GraffitiPC

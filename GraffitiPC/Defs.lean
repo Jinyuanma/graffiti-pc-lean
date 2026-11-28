@@ -1,11 +1,12 @@
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Combinatorics.SimpleGraph.Diam
 import Mathlib.Combinatorics.SimpleGraph.Finite
+import Mathlib.Data.Rat.Cast.Order
 
 /-!
-# The invariants in Graffiti.pc Conjecture 183
+# The invariants in Graffiti.pc Conjectures 183–185
 
-Everything a reader needs to check the *statement* of the main theorem is in
+Everything a reader needs to check the *statements* of the three conjectures is in
 this file.  The graph `G` is a `SimpleGraph` on a finite vertex type `V`.
 
 * `square G` is the square `G²`: distinct vertices are adjacent when they are
@@ -16,12 +17,20 @@ this file.  The graph `G` is a `SimpleGraph` on a finite vertex type `V`.
 * `InducesBipartite G S` says that the subgraph induced by the vertex set `S`
   admits a proper two-colouring.
 * `bipNum G` is `b(G)`, the largest order of such a set.
+* `averageDistance G` averages the distances over ordered pairs of distinct vertices.
+* `peripheryAverageDistance G` restricts the first endpoint to the graph periphery,
+  the vertices of maximum eccentricity.
+
+In both averages, the diagonal contributes zero to the numerator and is excluded
+from the denominator.
 
 Maximum degree (`SimpleGraph.maxDegree`) and radius (`SimpleGraph.radius`,
 valued in `ℕ∞`) are taken from Mathlib.
 -/
 
-namespace Graffiti183
+open scoped BigOperators
+
+namespace GraffitiPC
 
 open Classical
 
@@ -54,4 +63,21 @@ def InducesBipartite (G : SimpleGraph V) (S : Finset V) : Prop :=
 noncomputable def bipNum (G : SimpleGraph V) : ℕ :=
   (Finset.univ.filter (InducesBipartite G)).sup Finset.card
 
-end Graffiti183
+variable {W : Type*} [Fintype W]
+
+/-- The average distance over all ordered pairs of distinct vertices. -/
+noncomputable def averageDistance (G : SimpleGraph W) : ℚ :=
+  ((∑ u : W, ∑ v : W, G.dist u v : ℕ) : ℚ) /
+    (Fintype.card W * (Fintype.card W - 1) : ℕ)
+
+/-- The vertices of maximum eccentricity. -/
+noncomputable def periphery (G : SimpleGraph W) : Finset W := by
+  classical
+  exact Finset.univ.filter fun u => G.eccent u = G.ediam
+
+/-- The average distance over ordered distinct pairs whose first vertex is peripheral. -/
+noncomputable def peripheryAverageDistance (G : SimpleGraph W) : ℚ :=
+  ((∑ u ∈ periphery G, ∑ v : W, G.dist u v : ℕ) : ℚ) /
+    ((periphery G).card * (Fintype.card W - 1) : ℕ)
+
+end GraffitiPC

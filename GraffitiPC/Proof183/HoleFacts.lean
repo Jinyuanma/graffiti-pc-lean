@@ -1,5 +1,5 @@
-import Graffiti183.Classify
-import Graffiti183.Propagation
+import GraffitiPC.Proof183.Classify
+import GraffitiPC.Proof183.Propagation
 
 /-!
 # A longest odd hole and its attachments (Section 2 of the paper)
@@ -13,7 +13,7 @@ argument of `Propagation`, every outside vertex sees exactly three consecutive
 cycle vertices: it has a *centre*.
 -/
 
-namespace Graffiti183
+namespace GraffitiPC
 
 set_option linter.unusedSectionVars false
 
@@ -220,4 +220,4 @@ theorem Cyc.center_rotate (C : Cyc G n) {j : ℕ} (hj : j < n) {u : V} {m : ℕ}
   rw [h.2 _ (rot_lt hj hk), ← hrot, cycleAdjacent_rot (by have := C.len; omega) hj hk hm']
   exact or_congr ⟨fun e => rot_inj hk hm' e, fun e => e ▸ rfl⟩ Iff.rfl
 
-end Graffiti183
+end GraffitiPC

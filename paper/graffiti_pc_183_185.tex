@@ -11,7 +11,7 @@
 \newcommand{\gc}{\gamma_c}
 
 \hypersetup{pdftitle={Graffiti.pc Conjectures 183, 184, and 185}}
-\title{A proof of Graffiti.pc Conjecture 183\\and counterexamples to Conjectures 184 and 185}
+\title{Graffiti.pc Conjectures 183, 184, and 185}
 \author{Jinyuanma\\ \small with GPT-6.2-sol and Codex (OpenAI), and Claude Opus 5.5 (Anthropic)}
 \date{November 28, 2026}
 
@@ -20,39 +20,46 @@
 \vspace{-2em}
 
 \begin{abstract}
-We prove a lower bound on the sum of the maximum leaf number and the
-maximum order of an induced bipartite subgraph. The only case requiring
-an improvement on the bound of DeLaVi\~na and Waller has radius three
-and a centre with exactly one vertex at distance three. We show that a
-hypothetical counterexample in this case has a dominating odd hole. An
-analysis of the attachments to this hole excludes the counterexample.
-We also construct a connected graph on 42 vertices that refutes both
-Conjecture 184, which uses the mean distance from peripheral vertices,
-and Conjecture 185, which uses the mean distance over all vertex pairs.
+We resolve three graph inequalities from DeLaVi\~na's \emph{Written on
+the Wall II}. We prove Conjecture 183, whose bound uses the radius of a
+graph square. We refute Conjecture 184, whose bound uses the mean distance
+from peripheral vertices, and Conjecture 185, whose bound uses the mean
+distance over all distinct vertex pairs. A single graph on 42 vertices
+violates both mean-distance inequalities. All three results are formalized
+in Lean~4 with Mathlib.
 \end{abstract}
 
-\begin{theorem}[Graffiti.pc Conjecture 183]
+The three conjectures were announced in 2005 \cite{wow}. Throughout,
+\(G\) is a finite simple connected graph on \(n\geq2\) vertices.
+Let \(L_s(G)\) be the maximum number of leaves of a spanning tree and
+\(b(G)\) the maximum order of an induced bipartite subgraph. The square
+\(G^2\) joins distinct vertices at distance at most two in \(G\), and
+\(\Delta(H)\) denotes the maximum degree of a graph \(H\).
+All three formal statements are in \path{GraffitiPC/Main.lean}.
+The \href{https://github.com/Jinyuanma/graffiti-pc-lean}{Lean project on GitHub}
+includes the proofs and checks.
+
+\section{Conjecture 183}
+\label{sec:183}
+
+\begin{theorem}[Radius bound]
 \label{thm:target}
-Let \(G\) be a finite simple connected graph with \(n\geq 2\) vertices.
-Let \(L_s(G)\) be the maximum number of leaves in a spanning tree of \(G\),
-and let \(b(G)\) be the maximum order of an induced bipartite subgraph.
-Then
+Every finite simple connected graph \(G\) on at least two vertices satisfies
 \[
  L_s(G)+b(G)\ \geq\ \Delta(G^2)+2\rad(G^2).
 \]
-Here \(G^2\) joins distinct vertices whose distance in \(G\) is at most two.
 \end{theorem}
 
-The conjecture was announced in 2005 \cite{wow}. A public research
-record also reduces the conjecture to a claw-free graph with a unique
-vertex in the third distance layer of a distinguished vertex \cite{notes183}.
+A public research record also reduces the conjecture to a claw-free graph
+with a unique vertex in the third distance layer of a distinguished
+vertex \cite{notes183}.
 We write \(\gc(G)\) for the minimum order of a connected dominating set.
 We use \(P_k\) and \(C_k\) for the path and cycle on \(k\) vertices.
 A hole is an induced cycle on at least four vertices.
 For a set \(S\), its closed neighborhood \(N[S]\) consists of \(S\) and
 all vertices with a neighbor in \(S\).
 
-\section{The distance reduction}
+\subsection{The distance reduction}
 
 For \(n=2\), the two sides of the claimed inequality are \(4\) and \(3\),
 respectively. For \(n\geq3\) we have \(L_s(G)=n-\gc(G)\).
@@ -99,7 +106,7 @@ Indeed, the only remaining square degree is \(\Delta(G^2)=n-2\).
 The conjecture then asks for \(L_s+b\geq n+2\).
 In particular \(\dist_G(v,z)=3\).
 
-\section{A longest hole and its attachments}
+\subsection{A longest hole and its attachments}
 
 We first record a local form of the construction used by
 DeLaVi\~na and Waller.
@@ -219,7 +226,7 @@ with \eqref{eq:core}, these observations give
  b(G)=\ell-1,\qquad \gc(G)=\ell-2.
 \end{equation}
 
-\section{Two separated pairs force radius at most two}
+\subsection{Two separated pairs force radius at most two}
 
 To describe the attachments, introduce a cycle of positions indexed
 cyclically by \(0,1,\ldots,\ell-1\) and regard \(c_i\) as the edge of
@@ -312,7 +319,7 @@ By Lemmas~\ref{lem:cross} and~\ref{lem:rad}, any realization of a
 long pair contradicts \(\rad(G)=3\). Thus no outside vertex has a
 neighborhood on \(C\) consisting of two separated pairs.
 
-\section{The remaining attachments}
+\subsection{The remaining attachments}
 
 Suppose some outside vertex \(x\) has four consecutive neighbors,
 say \(c_0,c_1,c_2,c_3\). Consider the set
@@ -389,10 +396,8 @@ On \(C_7\), we have \(L_s=2\), \(b=6\), \(\Delta(G^2)=4\), and
 
 \paragraph{Formal verification.}
 The theorem, including the two bounds of DeLaVi\~na and Waller that it
-uses, is formalized in Lean~4 with Mathlib as
-\texttt{Graffiti183.graffiti\_pc\_183}, at
-\url{https://github.com/Jinyuanma/graffiti-pc-183}. The formal proof follows
-the argument above with two simplifications. Lemma~\ref{lem:longest} is
+uses, is formalized as \path{GraffitiPC.graffiti_pc_183}.
+The formal proof follows the argument above with two simplifications. Lemma~\ref{lem:longest} is
 proved with a longest induced path in place of a maximal connected bipartite
 subgraph: such a path closes into a longer hole, and an even hole yields a
 longer induced path or hole. After every outside vertex is shown to see three
@@ -400,32 +405,76 @@ consecutive vertices of \(C\), the formal proof shows directly that outside
 vertices with centres at cyclic distance at least two are non-adjacent, so
 that every vertex has two vertices of \(C\) at distance three.
 
-\section{Counterexamples to Conjectures 184 and 185}
+\section{Conjecture 184}
+\label{sec:184}
 
-Conjectures 184 and 185 \cite{wow} replace \(\rad(G^2)\) in
-Conjecture 183 by \(\overline d(B(G^2),V(G^2))\) and
-\(\overline d(G^2)\), respectively. Here \(\overline d(H)\) averages
-distances over distinct pairs. In \(\overline d(B(H),V(H))\), the first
-vertex ranges over the vertices of maximum eccentricity, again with
-distinct endpoints.
-
-\begin{theorem}
-There is a connected graph on 42 vertices for which
+For a connected graph \(H\), its peripheral set \(B(H)\) consists of the
+vertices of maximum eccentricity. Let \(\overline d(B(H),V(H))\) be the
+mean of \(\dist_H(u,v)\) over \(u\in B(H)\) and \(v\in V(H)\setminus\{u\}\).
+Conjecture 184 asserts that every finite simple connected graph \(G\) on
+at least two vertices satisfies
 \[
-\begin{aligned}
- L_s(G)+b(G)&=44,\\
- \Delta(G^2)+2\overline d(B(G^2),V(G^2))&=44+\frac7{41},\\
- \Delta(G^2)+2\overline d(G^2)&=44+\frac1{287}.
-\end{aligned}
+ L_s(G)+b(G)\ \geq\ \Delta(G^2)+2\overline d(B(G^2),V(G^2)).
 \]
+
+\begin{theorem}[Peripheral mean-distance bound]
+Conjecture 184 is false.
 \end{theorem}
 
 \begin{proof}
+For the graph \(G_*\) from Appendix~\ref{sec:common},
+\[
+ L_s(G_*)+b(G_*)=44,\qquad \Delta(G_*^2)=41,\qquad \overline d(B(G_*^2),V(G_*^2))=65/41.
+\]
+The conjectured lower bound is
+\[
+ 41+2(65/41)=44+7/41>44.\qedhere
+\]
+\end{proof}
+
+\paragraph{Formal verification.}
+\path{GraffitiPC.graffiti_pc_184_counterexample}.
+
+\section{Conjecture 185}
+\label{sec:185}
+
+For a connected graph \(H\), let \(\overline d(H)\) be the mean of
+\(\dist_H(u,v)\) over unordered pairs of distinct vertices.
+Conjecture 185 asserts that every finite simple connected graph \(G\) on
+at least two vertices satisfies
+\[
+ L_s(G)+b(G)\ \geq\ \Delta(G^2)+2\overline d(G^2).
+\]
+
+\begin{theorem}[Mean-distance bound over all pairs]
+Conjecture 185 is false.
+\end{theorem}
+
+\begin{proof}
+For the graph \(G_*\) from Appendix~\ref{sec:common},
+\[
+ L_s(G_*)+b(G_*)=44,\qquad \Delta(G_*^2)=41,\qquad \overline d(G_*^2)=431/287.
+\]
+The conjectured lower bound is
+\[
+ 41+2(431/287)=44+1/287>44.\qedhere
+\]
+\end{proof}
+
+\paragraph{Formal verification.}
+\path{GraffitiPC.graffiti_pc_185_counterexample}.
+
+\clearpage
+\appendix
+\section{The shared counterexample}
+\label{sec:common}
+
 Take a central clique \(K_6\) with its vertices partitioned into three
 pairs \(\{a_i,b_i\}\), \(i=1,2,3\). Add three disjoint cliques
 \(Q_1,Q_2,Q_3\), each of order 12. Split each \(Q_i\) into two halves.
 Join the vertices of the first half to \(a_i\) and those of the second
 half to \(b_i\). These are all the edges between the four cliques.
+Denote the resulting connected graph on 42 vertices by \(G_*\).
 
 The central clique is a connected dominating set. Every connected
 dominating set meets each group \(Q_i\cup\{a_i,b_i\}\) since otherwise
@@ -433,16 +482,17 @@ dominating set meets each group \(Q_i\cup\{a_i,b_i\}\) since otherwise
 all edges leaving that group have a central endpoint. If the group
 contains only one vertex of the set, the opposite half of \(Q_i\)
 is undominated. Thus the set has at least two vertices in each group,
-and \(\gamma_c(G)=6\). It follows that \(L_s(G)=42-6=36\).
+and \(\gamma_c(G_*)=6\). It follows that \(L_s(G_*)=42-6=36\).
 
 An induced bipartite subgraph has at most two vertices in each of the
 four cliques. Taking \(a_1,b_1\) and one vertex from each half of \(Q_1\)
 gives an induced \(C_4\). Adding an edge from each of \(Q_2,Q_3\)
-gives a bipartite induced subgraph of order eight, so \(b(G)=8\).
+gives a bipartite induced subgraph of order eight, so \(b(G_*)=8\).
 
-In \(H=G^2\), the six central vertices are adjacent to all the other
-vertices. Pairs within an outer clique are adjacent, and pairs in
-different outer cliques are at distance two. Thus \(\Delta(H)=41\),
+In \(H=G_*^2\), the six central vertices are adjacent to all the other
+vertices, and so are any two vertices within the same outer clique.
+Vertices in distinct outer cliques are neither adjacent in \(G_*\)
+nor share a neighbor there, so their distance in \(H\) is two. Thus \(\Delta(H)=41\),
 \(\rad(H)=1\), and \(B(H)=Q_1\cup Q_2\cup Q_3\). Each peripheral vertex
 has 24 vertices at distance two. The number of unordered pairs at
 distance two is \(3\cdot 12^2=432\). Hence
@@ -450,8 +500,6 @@ distance two is \(3\cdot 12^2=432\). Hence
  \overline d(B(H),V(H))=1+\frac{24}{41}=\frac{65}{41},\qquad
  \overline d(H)=1+\frac{432}{\binom{42}{2}}=\frac{431}{287}.
 \]
-Substitution gives the claimed values.
-\end{proof}
 
 With equal outer clique orders \(m\geq2\) and any nonempty split of each
 outer clique, the same argument gives \(L_s+b=n+2\), \(n=3m+6\).
@@ -459,9 +507,6 @@ The two averages are \(1+2m/(3m+5)\) and
 \(1+6m^2/((3m+6)(3m+5))\). They exceed \(3/2\) for \(m\geq6\)
 and \(m\geq12\), respectively.
 
-All three results are formalized in \path{Graffiti183/Main.lean}.
-
-\enlargethispage{2\baselineskip}
 \begin{thebibliography}{4}
 \setlength{\itemsep}{0pt}
 \bibitem{wow}

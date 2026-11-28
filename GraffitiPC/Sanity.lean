@@ -1,4 +1,4 @@
-import Graffiti183.Main
+import GraffitiPC.Defs
 import Mathlib.Combinatorics.SimpleGraph.Coloring
 
 /-!
@@ -13,7 +13,7 @@ the statement mean what they should:
   `bipNum G` is attained by some set, so the theorem is not vacuous.
 -/
 
-namespace Graffiti183
+namespace GraffitiPC
 
 set_option linter.unusedSectionVars false
 
@@ -58,4 +58,4 @@ theorem leafCount_le_card (T : SimpleGraph V) : leafCount T ≤ Fintype.card V :
 theorem maxLeaf_le_card : maxLeaf G ≤ Fintype.card V :=
   Finset.sup_le fun T _ => leafCount_le_card T
 
-end Graffiti183
+end GraffitiPC

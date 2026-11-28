@@ -1,5 +1,5 @@
-import Graffiti183.CounterexampleGraph
-import Graffiti183.Tree
+import GraffitiPC.Counterexample.Graph
+import GraffitiPC.Tree
 import Mathlib.Data.Fintype.Prod
 
 /-!
@@ -10,7 +10,7 @@ injective within each clique and gives at most eight selected vertices.
 An induced four-cycle and two isolated edges attain the bound.
 -/
 
-namespace Graffiti183.Counterexample
+namespace GraffitiPC.Counterexample
 
 /-- Index the core by zero and the three outer cliques by one, two and three. -/
 private def cliqueIndex (v : V) : Fin 4 :=
@@ -58,4 +58,4 @@ theorem bipNum_graph : bipNum graph = 8 := by
     have hcard : bipartiteWitness.card = 8 := by decide
     exact hcard ▸ le_bipNum hS
 
-end Graffiti183.Counterexample
+end GraffitiPC.Counterexample

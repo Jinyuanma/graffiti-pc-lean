@@ -1,4 +1,4 @@
-import Graffiti183.Sets
+import GraffitiPC.Sets
 
 /-!
 # Spanning trees from connected dominating sets
@@ -9,7 +9,7 @@ have degree one.  Any spanning tree of it keeps them as leaves, so
 `L_s(G) ≥ n - |D|`.
 -/
 
-namespace Graffiti183
+namespace GraffitiPC
 
 set_option linter.unusedSectionVars false
 
@@ -103,4 +103,4 @@ theorem le_of_gap (hn : 2 ≤ Fintype.card V) {k : ℕ} (h : Gap G k) :
   have h2 := le_bipNum hS
   omega
 
-end Graffiti183
+end GraffitiPC

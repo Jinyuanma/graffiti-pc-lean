@@ -1,5 +1,5 @@
-import Graffiti183.HoleFacts
-import Graffiti183.Reduction
+import GraffitiPC.Proof183.HoleFacts
+import GraffitiPC.Proof183.Reduction
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
 
@@ -12,7 +12,7 @@ induced path; at distance at least three by a claw).  Then every vertex has
 two cycle vertices at distance at least three, contradicting the core case.
 -/
 
-namespace Graffiti183
+namespace GraffitiPC
 
 set_option linter.unusedSectionVars false
 
@@ -436,4 +436,4 @@ theorem core_false (hcore : CoreCase G) : False := by
   obtain ⟨ℓ, hℓ, ⟨C⟩, hpath⟩ := longest_hole hG hgap hcf (six hG hcf hrad hfar)
   exact C.final hG hcf hgap hrad hfar hℓ hpath
 
-end Graffiti183
+end GraffitiPC

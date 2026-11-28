@@ -1,4 +1,4 @@
-import Graffiti183.Sets
+import GraffitiPC.Sets
 
 /-!
 # Breadth-first search trees inside a connected set
@@ -10,7 +10,7 @@ deleted vertex stays adjacent to its parent.  A farthest vertex is such a leaf,
 and every branch below a neighbour of the root contains one.
 -/
 
-namespace Graffiti183
+namespace GraffitiPC
 
 set_option linter.unusedSectionVars false
 
@@ -229,4 +229,4 @@ theorem exists_leaf_below (hB : ConnSet G B) (hc : c ∈ B) {l : V} (hl : l ∈ 
   have := hmax z (Finset.mem_filter.2 ⟨hz, hzc, hza⟩)
   omega
 
-end Graffiti183
+end GraffitiPC

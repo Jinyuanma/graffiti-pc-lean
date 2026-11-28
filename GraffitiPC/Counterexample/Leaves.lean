@@ -1,5 +1,5 @@
-import Graffiti183.CounterexampleGraph
-import Graffiti183.Tree
+import GraffitiPC.Counterexample.Graph
+import GraffitiPC.Tree
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
@@ -11,7 +11,7 @@ rest of the graph, and needs a second vertex to dominate the other half.
 The central clique attains this lower bound.
 -/
 
-namespace Graffiti183.Counterexample
+namespace GraffitiPC.Counterexample
 
 open Classical SimpleGraph
 open scoped BigOperators
@@ -262,4 +262,4 @@ theorem maxLeaf_graph : maxLeaf graph = 36 := by
     rw [hcard, Fintype.card_fin] at h
     omega
 
-end Graffiti183.Counterexample
+end GraffitiPC.Counterexample

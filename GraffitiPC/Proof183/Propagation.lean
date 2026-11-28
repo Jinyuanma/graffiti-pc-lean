@@ -1,6 +1,6 @@
-import Graffiti183.Attachments
+import GraffitiPC.Proof183.Attachments
 
-namespace Graffiti183
+namespace GraffitiPC
 
 variable {V : Type*} {G : SimpleGraph V} {n : Nat}
 
@@ -224,9 +224,9 @@ theorem Hole.no_long_attachment (C : Hole G n) (hf : ClawFree G) (hatt : C.AllAt
   obtain ⟨v,hv⟩ := hfar
   exact (Nat.not_le_of_gt hv) (dist_le_two_of_withinTwo (C.withinTwo_of_all_long hf hatt hall v))
 
-end Graffiti183
+end GraffitiPC
 
-namespace Graffiti183
+namespace GraffitiPC
 
 variable {V : Type*} {G : SimpleGraph V} {n : Nat}
 
@@ -262,4 +262,4 @@ theorem Hole.realized_only_consecutive (C : Hole G n) (hf : ClawFree G)
   unfold LongPair at nlong
   omega
 
-end Graffiti183
+end GraffitiPC
