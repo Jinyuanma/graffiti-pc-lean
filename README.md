@@ -108,10 +108,12 @@ both averaging conventions.
 
 For every finite simple connected graph $G$ with at least two vertices,
 
-$$\gamma_t(G)\ge\tfrac{2}{3}\operatorname{ecc}_G(B)+\chi_{\mathrm{bipartite}}(G).$$
+$$
+\gamma_t(G)\ge\frac{2}{3}\mathrm{ecc}_G(B)+\chi_{\mathrm{bipartite}}(G).
+$$
 
 Here $B$ is the set of vertices of maximum eccentricity and
-$\operatorname{ecc}_G(B)$ is the largest distance from a vertex to its
+$\mathrm{ecc}_G(B)$ is the largest distance from a vertex to its
 nearest vertex in $B$. The total domination number $\gamma_t(G)$ is the
 smallest size of a set containing a neighbor of every vertex, including
 each vertex in the set itself. The indicator is one when $G$ admits a
@@ -119,7 +121,7 @@ proper two-colouring and zero otherwise.
 
 The Lean proof derives the three-vertex distance inequality of Henning and
 Yeo by enlarging a total dominating set of size $k$ to a connected set of
-at most $2k-2$ vertices. For $e=\operatorname{ecc}_G(B)>0$, choose a vertex
+at most $2k-2$ vertices. For $e=\mathrm{ecc}_G(B)>0$, choose a vertex
 at distance $e$ from $B$ and the two endpoints of a diameter. The two
 distances to those endpoints are at least $e$, and the diameter is strictly
 greater than $e$ because the chosen vertex is outside $B$. This gives
