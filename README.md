@@ -17,8 +17,18 @@ Import `GraffitiPC` to use all results.
 | 259 | Proof | [`graffiti_pc_259`](GraffitiPC/Proof258To260/MaximumDegree.lean) |
 | 260 | Proof | [`graffiti_pc_260`](GraffitiPC/Proof258To260/Periphery.lean) |
 
-The [paper PDF](paper/graffiti_pc_183_185.pdf) and
-[LaTeX source](paper/graffiti_pc_183_185.tex) cover 183–185.
+## Papers
+
+| Conjectures | PDF | LaTeX |
+|---|---|---|
+| 183–185 | [Paper](paper/graffiti_pc_183_185.pdf) | [Source](paper/graffiti_pc_183_185.tex) |
+| 235 | [Proof note](paper/graffiti_pc_235.pdf) | [Source](paper/graffiti_pc_235.tex) |
+| 258–261 | [Proof note](paper/graffiti_pc_258_261.pdf) | [Source](paper/graffiti_pc_258_261.tex) |
+
+The note on 258–261 includes an independent derivation of 261 and credits
+Liam Kinnally's earlier formal proof.
+
+## Conjectures 183–185
 
 Conjectures 183–185 ask whether the inequality
 

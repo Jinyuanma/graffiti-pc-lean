@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\ecc}{ecc}
+\DeclareMathOperator{\diam}{diam}
+
+\hypersetup{pdftitle={Graffiti.pc Conjecture 235}}
+\title{Graffiti.pc Conjecture 235}
+\author{Jinyuanma\\ \small with Codex (OpenAI)}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We prove the total domination bound in Conjecture 235 of
+\emph{Written on the Wall II}. The proof combines a three-vertex
+distance bound with two small cases. It is formalized in Lean~4.
+\end{abstract}
+
+Let $G$ be a finite simple connected graph on at least two vertices.
+A total dominating set $D$ contains a neighbor of every vertex,
+including each vertex of $D$. Let $\gamma_t(G)$ be the minimum size
+of such a set. The periphery $B$ is the set of vertices of maximum
+eccentricity. Write $e=\ecc_G(B)=\max_x\min_{b\in B}\dist_G(x,b)$,
+with $e=0$ when all vertices are peripheral. Let $\chi_{\mathrm{bip}}(G)$
+be one if $G$ is bipartite and zero otherwise.
+
+\begin{theorem}[Conjecture 235]
+In the notation above, $\gamma_t(G)\ge \tfrac23 e+\chi_{\mathrm{bip}}(G)$.
+\end{theorem}
+
+\begin{lemma}
+For any total dominating set $D$ of size $k$ and any vertices $x,u,v$,
+\[
+\dist_G(x,u)+\dist_G(x,v)+\dist_G(u,v)\le 4k.
+\]
+\end{lemma}
+
+\begin{proof}
+Each component of $G[D]$ has at least two vertices. Assign every vertex
+outside $D$ to a neighboring vertex of $D$ and each member of $D$ to
+itself. An edge of $G$ joins vertices assigned to components at
+distance at most three. Thus the graph on the $c$ components of
+$G[D]$ that joins pairs at distance at most three is connected. Choose
+a spanning tree of this graph and add the intermediate vertices of
+the corresponding paths. This extends $D$ to a connected set of
+order at most $k+2(c-1)\le 2k-2$.
+
+Adding $x,u,v$ preserves connectivity because each has a neighbor in
+$D$. A spanning tree of the resulting induced subgraph has at most
+$2k$ edges. Each edge lies on at most two of the three pairwise paths
+between $x,u,v$, so the sum of their lengths is at most $4k$. Distances
+in $G$ are bounded by these lengths.
+\end{proof}
+
+Henning and Yeo proved the three-vertex bound and the stronger
+peripheral-distance estimate $\gamma_t(G)\ge(3e+2)/4$ in their proof
+of Conjecture 233~\cite{hy}. To derive 235 using the lemmas in the Lean
+project, we use the following integer consequences of the
+three-vertex bound.
+\newpage
+
+\begin{proof}[Proof of Conjecture 235]
+Set $k=\gamma_t(G)$ and take a total dominating set $D$ of that size.
+Since $D$ contains an edge, $k\ge2$. If $e>0$, choose $x$ at distance
+$e$ from $B$ and a pair $u,v$ at distance $d=\diam(G)$. Both endpoints
+are peripheral. The distances from $x$ to $u$ and $v$ are at least $e$,
+and $x$ is nonperipheral, so both distances are strictly less than $d$.
+Hence $d\ge e+1$, and the lemma gives
+\begin{equation}
+3e+1\le4k. \label{eq:distance}
+\end{equation}
+This also holds when $e=0$.
+
+For a nonbipartite graph, \eqref{eq:distance} gives $3k\ge2e$.
+For a bipartite graph we need $3k\ge2e+3$. If $e\ge9$, then
+$3(3e+1)\ge4(2e+3)$, which suffices. For $e=0,1$ use $k\ge2$.
+For $e=3,4,6,7,8$, rounding \eqref{eq:distance} up gives
+$k\ge3,4,5,6,7$, respectively. Two cases remain.
+
+\emph{The bipartite case $e=2$.}
+If $k=2$, the vertices of $D$ form an edge $ab$. In a bipartition
+with $a,b$ in opposite parts, each endpoint is adjacent to the
+whole opposite part, by total domination. Same-part distances
+are at most two. Across parts, edges give distance one and missing
+edges give distance three. If there is a missing cross-part edge,
+the diameter is three and both of its endpoints are peripheral.
+A nonperipheral vertex must be adjacent to the opposite part's
+peripheral endpoint, since a missing edge would make it peripheral.
+If every cross-part edge exists, the diameter is at most two, so
+every nonperipheral vertex has distance at most one to every
+peripheral vertex. Either way $e\le1$. Thus $e=2$ requires
+$k\ge3$, as desired.
+
+\emph{The case $e=5$.}
+Use $x,u,v$ as above. Each of $u$ and $v$ has a neighbor in $D$,
+and each such neighbor also has a neighbor in $D$. This gives
+two distinct members of $D$ within distance two of each of $u$ and
+$v$. The pairs are disjoint because $\dist_G(u,v)\ge6$.
+Any neighbor of $x$ in $D$ lies outside both pairs, since
+$\dist_G(x,u),\dist_G(x,v)\ge5$. Therefore $k\ge5$, which gives
+$3k\ge2e+3$.
+\end{proof}
+
+The theorem \href{https://github.com/Jinyuanma/graffiti-pc-lean/blob/main/GraffitiPC/Proof235/Final.lean}{\texttt{GraffitiPC.graffiti\_pc\_235}}
+is available through \texttt{import GraffitiPC}.
+
+\begin{thebibliography}{9}
+\bibitem{wow}
+E. DeLaVi\~na, \emph{Written on the Wall II: Conjectures of Graffiti.pc},
+\href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=136}{Conjecture 235, p.~136}.
+\bibitem{hy}
+M. A. Henning and A. Yeo, \emph{A new lower bound for the total domination
+number in graphs proving a Graffiti.pc Conjecture},
+Discrete Applied Mathematics 173 (2014), 45--52.
+\href{https://doi.org/10.1016/j.dam.2014.03.013}{DOI}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\gt}{\gamma_t}
+\newcommand{\evenmax}{\operatorname{even}_{\max}}
+\newcommand{\dist}{\operatorname{dist}}
+\hypersetup{pdftitle={Graffiti.pc Conjectures 258--261}}
+\title{Spanning-tree leaves and total domination\\
+\large Graffiti.pc Conjectures 258--261}
+\author{Jinyuanma\\ \small with Codex (OpenAI)}
+\date{November 29, 2026}
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+Let $G$ be a finite simple connected graph on $n\ge2$ vertices. Write
+$k=\gt(G)$ for the minimum size of a total dominating set and $L=L_s(G)$
+for the maximum number of leaves in a spanning tree. Every vertex,
+including each member of a total dominating set, must have a neighbor
+in the set. For $S\subseteq V(G)$ put $q(S)=|N_G(S)\setminus S|$, where
+$N_G(S)$ is the union of the open neighborhoods of its members.
+
+\begin{theorem}
+The four inequalities in Conjectures 258--261 hold:
+\begin{align*}
+2\evenmax(G)&\le kL &&\text{(258)},\\
+2q(M)&\le kL &&\text{(259)},\\
+2q(B)&\le kL &&\text{(260)},\\
+2q(D_2)&\le kL &&\text{(261)}.
+\end{align*}
+Here $\evenmax(G)=\max_x|\{v:\dist_G(x,v)\text{ is even}\}|$,
+$M$ is the set of maximum-degree vertices, $B$ is the set of vertices
+of maximum eccentricity, and $D_2$ is the set of degree-two vertices.
+In fact, if $L\ge3$, then $2q(S)\le kL$ for every $S\subseteq V(G)$.
+\end{theorem}
+
+\paragraph{Connecting a total dominating set.}
+Let $D$ be a total dominating set of size $k$ and let $c$ count the
+components of $G[D]$. Each component has at least two vertices, so
+$c\le k/2$. Assign each vertex outside $D$ to a neighboring vertex in
+$D$ and assign each vertex of $D$ to itself. Every edge of $G$ then
+joins vertices assigned to components of $G[D]$ at distance at most
+three. Thus the graph on these components that joins pairs at distance
+at most three is connected. A spanning tree of that graph gives
+$c-1$ connecting paths, each using at most two vertices outside $D$.
+Their union with $D$ is a connected set $C$ of size at most
+$k+2(c-1)\le2k-2$. Take a spanning tree of $G[C]$ and attach each
+remaining vertex by one edge to $D$. All vertices outside $C$ are leaves.
+Consequently,
+\begin{equation}
+  n+2\le L+2k. \label{eq:order}
+\end{equation}
+If $k\le3$, then $c=1$, so the same construction yields $n\le L+k$.
+
+\paragraph{Even distances (258).}
+Choose a vertex $x$ attaining $e=\evenmax(G)$ and form a breadth-first
+spanning tree $T$ rooted at $x$. Let $O$ be the vertices at odd distance from $x$.
+Each edge of $T$ meets $O$ once, so $\sum_{v\in O}\deg_T(v)=n-1$.
+The sum of $\deg_T(v)-2$ over vertices of degree at least three is
+$\ell-2$, where $\ell$ is the leaf count of $T$. Hence
+$n-1\le2(n-e)+L-2$. By \eqref{eq:order},
+$2e\le n+L-1\le2L+2k-3$.
+For $k,L\ge3$, we have
+\[
+  kL-(2L+2k-3)=(k-2)(L-2)-1\ge0 .
+\]
+If either parameter equals two, then $2e\le kL+1$. Both $2e$ and $kL$
+are even, so $2e\le kL$ in this case as well.
+
+\newpage
+\paragraph{External neighborhoods (259--261).}
+For any $S$, write $s=|S|$ and $q=q(S)$. Select one edge from each
+vertex of $N_G(S)\setminus S$ to $S$. These edges form a forest of
+stars and extend to a spanning tree of $G$. In that tree, the sum of
+the degrees over $S$ is at least $q$ and at most $2s+L-2$ by the same
+degree-sum identity. We have
+\begin{equation}
+  q\le 2s+L-2,\qquad q\le n-s. \label{eq:neighborhood}
+\end{equation}
+If $s=0$, then $q=0$. If $s=1$, the first inequality gives $q\le L$,
+and $k\ge2$ suffices. Assume $s\ge2$.
+
+If $L\ge4$, use $q\le n-2$ and \eqref{eq:order} to obtain
+\[
+  kL-2q\ge kL-2(n-2)\ge (L-4)(k-2)\ge0 .
+\]
+If $L=3$ and $k\le3$, the sharper bound $n\le k+3$ gives
+$q\le k+1$, whence $2q\le3k$. If $L=3$ and $k\ge4$, adding the
+first bound in \eqref{eq:neighborhood} to twice the second gives
+$3q\le2n+1\le4k+3$. If $2q>3k$, integrality implies
+$6q\ge9k+3>8k+6$, a contradiction. This proves the inequality for
+every $S$ when $L\ge3$.
+
+Finally, $L=2$ forces maximum degree at most two. Indeed, the
+edges at a vertex of degree $d\ge3$ extend to a spanning tree with
+at least $d$ leaves, by the degree-sum identity. Hence $G$ is a
+path or a cycle. On a cycle, $M$, $B$, and $D_2$ all equal the whole
+vertex set. On a path of order at least three, $M=D_2$ is the set
+of internal vertices and $B$ consists of the endpoints. The external
+neighborhood of each of these sets has at most two vertices. On
+the two-vertex path, $M=B=V(G)$ and $D_2$ is empty. In all cases
+$2q\le 4\le kL$ for the three specified sets.
+
+\paragraph{Scope of the stronger bound.}
+The restriction $L\ge3$ is necessary for arbitrary sets. On the path
+with vertices $1,\ldots,9$, the set $\{2,5,8\}$ has six external
+neighbors. The five vertices $\{2,3,6,7,8\}$ form a total dominating
+set, so $\gt(G)L\le10<12$. The bound with $L\ge3$ is sharp on any
+double star with at least three leaves and at least one leaf at each
+of its two adjacent non-leaf vertices. Taking those two vertices as
+$S$ gives $q(S)=L$ and $\gt(G)=2$.
+
+\paragraph{Prior work and formalization.}
+The statements appear in \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=150}{\emph{Written on the Wall II}, pp.~150--152}.
+The order bound \eqref{eq:order} also follows from the tree bound of
+\href{https://combinatorialpress.com/jcmcc-articles/volume-058/a-note-on-the-total-domination-number-of-a-tree/}{Chellali and Haynes (2006)}
+and the spanning-tree preservation lemma of
+\href{https://www.uhd.edu/documents/academics/sciences/total-dom-2007.pdf}{DeLaVi\~na et al. (2007, Lemma~2)}.
+Liam Kinnally previously released a
+\href{https://github.com/liamkinnally/math/blob/551b13e8ce5c1b4b17b18e638cb8d86f27a98718/Main.lean}{Lean proof of Conjecture 261}.
+The present argument gives an independent derivation and the
+arbitrary-set extension. Conjectures 258--260 and the extension
+are formalized in the
+\href{https://github.com/Jinyuanma/graffiti-pc-lean/tree/main/GraffitiPC/Proof258To260}{Lean project}.
+
+\end{document}
