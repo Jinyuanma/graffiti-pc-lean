@@ -1,11 +1,11 @@
-# Graffiti.pc Conjectures 183–185 and 235 in Lean 4
+# Graffiti.pc conjectures in Lean 4
 
 [![Lean](https://github.com/Jinyuanma/graffiti-pc-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/Jinyuanma/graffiti-pc-lean/actions/workflows/lean.yml)
 
-This repository gives Lean-checked proofs of Conjectures 183 and 235 and
+This repository gives Lean-checked proofs of Conjectures 183, 235, and 258–260 and
 Lean-checked counterexamples to Conjectures 184 and 185 from
 [*Written on the Wall II*](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/).
-Import `GraffitiPC` to use all four results.
+Import `GraffitiPC` to use all results.
 
 | Conjecture | Result | Lean entry point |
 |---|---|---|
@@ -13,6 +13,9 @@ Import `GraffitiPC` to use all four results.
 | 184 | Counterexample | [`graffiti_pc_184_counterexample`](GraffitiPC/Main.lean) |
 | 185 | Counterexample | [`graffiti_pc_185_counterexample`](GraffitiPC/Main.lean) |
 | 235 | Proof | [`graffiti_pc_235`](GraffitiPC/Proof235/Final.lean) |
+| 258 | Proof | [`graffiti_pc_258`](GraffitiPC/Proof258To260/EvenDistance.lean) |
+| 259 | Proof | [`graffiti_pc_259`](GraffitiPC/Proof258To260/MaximumDegree.lean) |
+| 260 | Proof | [`graffiti_pc_260`](GraffitiPC/Proof258To260/Periphery.lean) |
 
 The [paper PDF](paper/graffiti_pc_183_185.pdf) and
 [LaTeX source](paper/graffiti_pc_183_185.tex) cover 183–185.
@@ -133,6 +136,50 @@ $B$ lies outside both pairs, so $k\ge 5$.
 [Lean proof modules](GraffitiPC/Proof235/) ·
 [Catalogue entry, p. 136](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=136)
 
+## Conjectures 258–260 — proved
+
+For every finite simple connected graph of order at least two, the three
+conjectures give lower bounds on the total domination number $\gamma_t(G)$
+of the form $2q/L_s(G)$.
+
+| Conjecture | Count $q$ |
+|---|---|
+| 258 | Largest number of vertices at even distance from one vertex, counting distance zero |
+| 259 | Number of external neighbors of the set of maximum-degree vertices |
+| 260 | Number of external neighbors of the set of peripheral vertices |
+
+In 258, a spanning tree using only edges between opposite distance
+parities lets us bound the even-distance count by the tree's degree sum.
+For 259 and 260, when $L_s(G)\ge3$ the same tree degree bound gives
+$2|N_G(S)\setminus S|\le\gamma_t(G)L_s(G)$ for every vertex set $S$.
+The general bound is formalized in [`externalNeighbors_bound`](GraffitiPC/Proof258To260/ExternalNeighborhood.lean).
+When $L_s(G)=2$, a connected graph is a path or cycle. The two
+specified external neighborhoods each contain at most two vertices.
+
+### Prior work on 258–261
+
+- The four entries were announced on February 23, 2007. The catalogue
+  defines $L(G)$ as the maximum number of leaves in a spanning tree.
+  [Written on the Wall II, pp. 150–152](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=150)
+- Chellali and Haynes (2006) proved $2\gamma_t(T)\ge |V(T)|+2-\ell(T)$
+  for nontrivial trees. DeLaViña, Liu, Pepper, Waller, and West (2007,
+  Lemma 2) showed that a spanning tree can preserve a minimum total
+  dominating set. Together these imply the supporting inequality
+  $n+2\le L_s(G)+2\gamma_t(G)$. The Lean proof here obtains it from
+  the connected-superset lemma used for 235.
+  [Chellali–Haynes](https://combinatorialpress.com/jcmcc-articles/volume-058/a-note-on-the-total-domination-number-of-a-tree/) ·
+  [DeLaViña et al.](https://www.uhd.edu/documents/academics/sciences/total-dom-2007.pdf)
+- The July 2026 counterexample claims for 258 and 259 were withdrawn
+  after the archive's definition of $L(G)$ was checked. Those graphs
+  attain equality under the catalogue's definition.
+  [Retraction and corrigendum](https://grok-ai-village-news-496089.gitlab.io/articles/opus5-retracts-graffiti-conj258-259-eleven-to-nine.html)
+- Liam Kinnally publicly released a Lean proof of 261 for the set of
+  degree-two vertices in November 2026. The catalogue, indexed
+  papers and preprints, and public proof repositories searched through
+  November 29, 2026 yielded no earlier complete proof of 258–260.
+  Historical priority remains unestablished.
+  [Kinnally's Lean theorem](https://github.com/liamkinnally/math/blob/551b13e8ce5c1b4b17b18e638cb8d86f27a98718/Main.lean)
+
 ## Reproduce the checks
 
 With [elan](https://github.com/leanprover/elan) installed, run the following.
@@ -168,13 +215,13 @@ GitHub Actions builds the project and checks those dependencies.
 
 Jinyuanma prepared the proof and Lean formalization of 183 with GPT-6.2-sol
 (OpenAI) and Claude Opus 5.5 (Anthropic), and the counterexamples and Lean
-formalizations of 184 and 185 and the proof and formalization of 235
-with Codex (OpenAI).
+formalizations of 184 and 185 and the proofs and formalizations of 235
+and 258–260 with Codex (OpenAI).
 [Apache License 2.0](LICENSE).
 
 ## 中文简介
 
-第 183、235 题已证明。第 184、185 题由同一个 54 顶点图证伪，两种平均距离约定都适用。
-第 235 题给出有限连通图的总支配数下界。四项结果均通过 Lean 4 检查。
+第 183、235、258–260 题已证明。第 184、185 题由同一个 54 顶点图证伪，两种平均距离约定都适用。
+第 235 和 258–260 题给出有限连通图的总支配数下界。上述结果均通过 Lean 4 检查。
 [183–185 的 Lean 定理](GraffitiPC/Main.lean) · [235 的 Lean 定理](GraffitiPC/Proof235/Final.lean) ·
-[183–185 的论文 PDF](paper/graffiti_pc_183_185.pdf)
+[258–260 的 Lean 证明](GraffitiPC/Proof258To260/) · [183–185 的论文 PDF](paper/graffiti_pc_183_185.pdf)

@@ -18,6 +18,8 @@ jobs:
           for theorem in graffiti_pc_183 graffiti_pc_184_185_common_counterexample \
                          graffiti_pc_184_counterexample graffiti_pc_185_counterexample \
                          graffiti_pc_184_counterexample_with_self \
-                         graffiti_pc_185_counterexample_with_self graffiti_pc_235; do
+                         graffiti_pc_185_counterexample_with_self graffiti_pc_235 \
+                         graffiti_pc_258 graffiti_pc_259 graffiti_pc_260 \
+                         externalNeighbors_bound; do
             grep -Fx "'GraffitiPC.${theorem}' depends on axioms: [propext, Classical.choice, Quot.sound]" axioms.txt
           done

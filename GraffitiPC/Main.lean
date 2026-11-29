@@ -1,13 +1,16 @@
 import GraffitiPC.Proof183.Final
 import GraffitiPC.Proof235.Final
+import GraffitiPC.Proof258To260.EvenDistance
+import GraffitiPC.Proof258To260.MaximumDegree
+import GraffitiPC.Proof258To260.Periphery
 import GraffitiPC.Counterexample.Bipartite
 import GraffitiPC.Counterexample.Distances
 import GraffitiPC.Counterexample.Leaves
 
 /-!
-# Graffiti.pc Conjectures 183–185 and 235
+# Graffiti.pc Conjectures 183–185, 235, and 258–260
 
-This module imports Conjecture 235 from `GraffitiPC.Proof235.Final`.
+This module imports the total domination results for Conjectures 235 and 258–260.
 The three conjectures below compare `L_s(G) + b(G)` with the maximum degree of the
 square of `G` plus twice a distance parameter of that square. The graph
 invariants and the two mean distances are defined in `GraffitiPC.Defs`.
