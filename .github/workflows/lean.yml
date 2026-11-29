@@ -11,13 +11,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
-      - name: Check the axioms of the proof and counterexamples
+      - name: Check the axioms of the main results
         shell: bash
         run: |
           lake env lean scripts/Axioms.lean | tee axioms.txt
           for theorem in graffiti_pc_183 graffiti_pc_184_185_common_counterexample \
                          graffiti_pc_184_counterexample graffiti_pc_185_counterexample \
                          graffiti_pc_184_counterexample_with_self \
-                         graffiti_pc_185_counterexample_with_self; do
+                         graffiti_pc_185_counterexample_with_self graffiti_pc_235; do
             grep -Fx "'GraffitiPC.${theorem}' depends on axioms: [propext, Classical.choice, Quot.sound]" axioms.txt
           done

@@ -1,15 +1,23 @@
-# Graffiti.pc Conjectures 183–185 in Lean 4
+# Graffiti.pc Conjectures 183–185 and 235 in Lean 4
 
 [![Lean](https://github.com/Jinyuanma/graffiti-pc-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/Jinyuanma/graffiti-pc-lean/actions/workflows/lean.yml)
 
-This repository gives a Lean-checked proof of Conjecture 183 and Lean-checked
-counterexamples to Conjectures 184 and 185. The three conjectures appear in
-[Ermelinda DeLaViña's *Written on the Wall II*, pp. 107–108](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=107).
-The three formal results are in [`GraffitiPC/Main.lean`](GraffitiPC/Main.lean).
-The [paper](paper/graffiti_pc_183_185.pdf) and
-[LaTeX source](paper/graffiti_pc_183_185.tex) give the mathematical arguments.
+This repository gives Lean-checked proofs of Conjectures 183 and 235 and
+Lean-checked counterexamples to Conjectures 184 and 185 from
+[*Written on the Wall II*](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/).
+Import `GraffitiPC` to use all four results.
 
-Each conjecture asks whether the inequality
+| Conjecture | Result | Lean entry point |
+|---|---|---|
+| 183 | Proof | [`graffiti_pc_183`](GraffitiPC/Main.lean) |
+| 184 | Counterexample | [`graffiti_pc_184_counterexample`](GraffitiPC/Main.lean) |
+| 185 | Counterexample | [`graffiti_pc_185_counterexample`](GraffitiPC/Main.lean) |
+| 235 | Proof | [`graffiti_pc_235`](GraffitiPC/Proof235/Final.lean) |
+
+The [paper PDF](paper/graffiti_pc_183_185.pdf) and
+[LaTeX source](paper/graffiti_pc_183_185.tex) cover 183–185.
+
+Conjectures 183–185 ask whether the inequality
 
 $$L_s(G)+b(G)\ge\Delta(H)+2d$$
 
@@ -93,6 +101,38 @@ The Lean theorem
 certifies that one graph on `Fin 54` violates both inequalities under
 both averaging conventions.
 
+## Conjecture 235 — proved
+
+For every finite simple connected graph $G$ with at least two vertices,
+
+$$\gamma_t(G)\ge\tfrac{2}{3}\operatorname{ecc}_G(B)+\chi_{\mathrm{bipartite}}(G).$$
+
+Here $B$ is the set of vertices of maximum eccentricity and
+$\operatorname{ecc}_G(B)$ is the largest distance from a vertex to its
+nearest vertex in $B$. The total domination number $\gamma_t(G)$ is the
+smallest size of a set containing a neighbor of every vertex, including
+each vertex in the set itself. The indicator is one when $G$ admits a
+proper two-colouring and zero otherwise.
+
+The Lean proof derives the three-vertex distance inequality of Henning and
+Yeo by enlarging a total dominating set of size $k$ to a connected set of
+at most $2k-2$ vertices. For $e=\operatorname{ecc}_G(B)>0$, choose a vertex
+at distance $e$ from $B$ and the two endpoints of a diameter. The two
+distances to those endpoints are at least $e$, and the diameter is strictly
+greater than $e$ because the chosen vertex is outside $B$. This gives
+$3e+1\le 4k$ for any total dominating set. The bound also holds for $e=0$,
+since $k\ge 2$.
+
+The integer bounds give the conjectured inequality except for two
+bipartite cases. For $e=2$, a total dominating edge would put every vertex
+within one step of the periphery. For $e=5$, each diametral endpoint
+requires two members of the total dominating set within two steps.
+The pairs are disjoint, and a neighbor of the vertex at distance five from
+$B$ lies outside both pairs, so $k\ge 5$.
+
+[Lean proof modules](GraffitiPC/Proof235/) ·
+[Catalogue entry, p. 136](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=136)
+
 ## Reproduce the checks
 
 With [elan](https://github.com/leanprover/elan) installed, run the following.
@@ -105,7 +145,7 @@ lake build
 lake env lean scripts/Axioms.lean
 ```
 
-The project pins Lean and Mathlib to `v4.19.0`. The proof and the
+The project pins Lean and Mathlib to `v4.19.0`. The proofs and the
 counterexamples depend only on `propext`, `Classical.choice`, and `Quot.sound`.
 GitHub Actions builds the project and checks those dependencies.
 
@@ -116,6 +156,10 @@ GitHub Actions builds the project and checks those dependencies.
 - E. DeLaViña and B. Waller, *Spanning Trees with Many Leaves and Average
   Distance*, Electronic Journal of Combinatorics 15 (2008), R33.
   [doi:10.37236/757](https://doi.org/10.37236/757)
+- M. A. Henning and A. Yeo, *A new lower bound for the total domination number
+  in graphs proving a Graffiti.pc Conjecture*, Discrete Applied Mathematics
+  173 (2014), 45–52.
+  [doi:10.1016/j.dam.2014.03.013](https://doi.org/10.1016/j.dam.2014.03.013)
 - V. Bouquet and C. Picouleau, *The Minimum Dominating Set problem is
   polynomial for (claw, P₈)-free graphs*.
   [arXiv:2001.07554](https://arxiv.org/abs/2001.07554)
@@ -124,11 +168,13 @@ GitHub Actions builds the project and checks those dependencies.
 
 Jinyuanma prepared the proof and Lean formalization of 183 with GPT-6.2-sol
 (OpenAI) and Claude Opus 5.5 (Anthropic), and the counterexamples and Lean
-formalizations of 184 and 185 with Codex (OpenAI).
+formalizations of 184 and 185 and the proof and formalization of 235
+with Codex (OpenAI).
 [Apache License 2.0](LICENSE).
 
 ## 中文简介
 
-第 183 题对所有符合题意的图成立。第 184、185 题由同一个 54 顶点图证伪；无论平均距离是否计入顶点到自身的距离，这个图都是反例。
-三个结果都通过了 Lean 4 检查，完整的数学论证见论文。
-[Lean 定理](GraffitiPC/Main.lean) · [论文 PDF](paper/graffiti_pc_183_185.pdf)
+第 183、235 题已证明。第 184、185 题由同一个 54 顶点图证伪，两种平均距离约定都适用。
+第 235 题给出有限连通图的总支配数下界。四项结果均通过 Lean 4 检查。
+[183–185 的 Lean 定理](GraffitiPC/Main.lean) · [235 的 Lean 定理](GraffitiPC/Proof235/Final.lean) ·
+[183–185 的论文 PDF](paper/graffiti_pc_183_185.pdf)
