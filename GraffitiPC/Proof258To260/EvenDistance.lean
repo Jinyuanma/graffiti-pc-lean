@@ -22,7 +22,7 @@ noncomputable def maxEvenDistanceCount (G : SimpleGraph V) : ℕ :=
 namespace Proof258To260
 
 omit [Fintype V] in
-theorem exists_connected_parity_subgraph (hG : G.Connected) (x : V) :
+private theorem exists_connected_parity_subgraph (hG : G.Connected) (x : V) :
     ∃ H ≤ G, H.Connected ∧
       (∀ {u v}, H.Adj u v → G.dist x u % 2 ≠ G.dist x v % 2) := by
   let H : SimpleGraph V :=

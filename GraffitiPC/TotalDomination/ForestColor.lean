@@ -1,4 +1,5 @@
-import GraffitiPC.TotalDomination.Certificates
+import GraffitiPC.TotalDomination.Basic
+import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 
 /-! A two-color form of the mod-four level argument for forests. -/
 

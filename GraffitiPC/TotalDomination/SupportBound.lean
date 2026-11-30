@@ -27,7 +27,7 @@ theorem leaf_unique {v a b : V} (hv : v ∈ leaves G) (ha : G.Adj v a) (hb : G.A
     _ ((G.mem_neighborFinset _ _).2 hb)
 
 omit [Fintype V] [DecidableRel G.Adj] in
-theorem closed_set_eq_univ (hG : G.Connected) {S : Set V} {v : V}
+private theorem closed_set_eq_univ (hG : G.Connected) {S : Set V} {v : V}
     (hv : v ∈ S) (hS : ∀ ⦃a b⦄, a ∈ S → G.Adj a b → b ∈ S) : S = Set.univ := by
   apply Set.eq_univ_of_forall
   intro x
@@ -38,7 +38,7 @@ theorem closed_set_eq_univ (hG : G.Connected) {S : Set V} {v : V}
   obtain ⟨p⟩ := hG v x
   exact walk p hv
 
-theorem leaf_support_disjoint (hG : G.Connected) (hn : 3 ≤ Fintype.card V) :
+private theorem leaf_support_disjoint (hG : G.Connected) (hn : 3 ≤ Fintype.card V) :
     Disjoint (leaves G) (supports G) := by
   classical
   apply Finset.disjoint_left.mpr

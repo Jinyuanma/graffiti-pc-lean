@@ -1,13 +1,18 @@
-import GraffitiPC.TotalDomination.Certificates
-import GraffitiPC.TotalDomination.WellTotal
+import GraffitiPC.TotalDomination.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-! A charging proof of the transmission bound in WOW II 310. -/
 
 namespace GraffitiPC
-namespace TotalDomination
 
 open SimpleGraph
 open scoped BigOperators
+
+/-- The sum of distances from one vertex. -/
+noncomputable def transmission {V : Type*} [Fintype V] (G : SimpleGraph V) (v : V) : ℕ :=
+  ∑ w, G.dist v w
+
+namespace TotalDomination
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V}
 

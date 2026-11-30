@@ -1,9 +1,4 @@
 import GraffitiPC.Main
 import GraffitiPC.Sanity
-import GraffitiPC.TotalDomination.Regular
-import GraffitiPC.TotalDomination.LocalIndependence
-import GraffitiPC.TotalDomination.Coronas
-import GraffitiPC.TotalDomination.Caterpillar
 import GraffitiPC.TotalDomination.Transmission
-import GraffitiPC.TotalDomination.SmallOrder
-import GraffitiPC.TotalDomination.MatchingBound
+import GraffitiPC.TotalDomination.DegreeTwoSupports

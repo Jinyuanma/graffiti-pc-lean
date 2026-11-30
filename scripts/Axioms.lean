@@ -25,38 +25,10 @@ import GraffitiPC
 #print axioms GraffitiPC.graffiti_pc_260
 #print axioms GraffitiPC.externalNeighbors_bound
 
-#check @GraffitiPC.graffiti_pc_247_counterexample
-#check @GraffitiPC.graffiti_pc_281_counterexample
-#check @GraffitiPC.graffiti_pc_287_counterexample
-#check @GraffitiPC.graffiti_pc_300_counterexample
-#check @GraffitiPC.graffiti_pc_308_counterexample
 #check @GraffitiPC.graffiti_pc_310
-#check @GraffitiPC.graffiti_pc_320
-#check @GraffitiPC.graffiti_pc_321_order_le_seven
-#check @GraffitiPC.graffiti_pc_326
-#check @GraffitiPC.graffiti_pc_342
-#check @GraffitiPC.graffiti_pc_343
-#check @GraffitiPC.graffiti_pc_344
-#check @GraffitiPC.graffiti_pc_358_counterexample
-#check @GraffitiPC.graffiti_pc_359_counterexample
 #check @GraffitiPC.totalDominationNumber_support_bound
-#check @GraffitiPC.TotalDomination.annihilationNumber_compl_tree
 #check @GraffitiPC.TotalDomination.degree_two_support_bound
 
-#print axioms GraffitiPC.graffiti_pc_247_counterexample
-#print axioms GraffitiPC.graffiti_pc_281_counterexample
-#print axioms GraffitiPC.graffiti_pc_287_counterexample
-#print axioms GraffitiPC.graffiti_pc_300_counterexample
-#print axioms GraffitiPC.graffiti_pc_308_counterexample
 #print axioms GraffitiPC.graffiti_pc_310
-#print axioms GraffitiPC.graffiti_pc_320
-#print axioms GraffitiPC.graffiti_pc_321_order_le_seven
-#print axioms GraffitiPC.graffiti_pc_326
-#print axioms GraffitiPC.graffiti_pc_342
-#print axioms GraffitiPC.graffiti_pc_343
-#print axioms GraffitiPC.graffiti_pc_344
-#print axioms GraffitiPC.graffiti_pc_358_counterexample
-#print axioms GraffitiPC.graffiti_pc_359_counterexample
 #print axioms GraffitiPC.totalDominationNumber_support_bound
-#print axioms GraffitiPC.TotalDomination.annihilationNumber_compl_tree
 #print axioms GraffitiPC.TotalDomination.degree_two_support_bound

@@ -15,17 +15,7 @@ Import `GraffitiPC` to use all results.
 | 258 | Proof | [`graffiti_pc_258`](GraffitiPC/Proof258To260/EvenDistance.lean) |
 | 259 | Proof | [`graffiti_pc_259`](GraffitiPC/Proof258To260/MaximumDegree.lean) |
 | 260 | Proof | [`graffiti_pc_260`](GraffitiPC/Proof258To260/Periphery.lean) |
-| 247 | Counterexample | [`graffiti_pc_247_counterexample`](GraffitiPC/TotalDomination/Regular.lean) |
-| 281, 300 | Common counterexample | [`graffiti_pc_281_counterexample`, `graffiti_pc_300_counterexample`](GraffitiPC/TotalDomination/LocalIndependence.lean) |
-| 287, 308 | Counterexamples | [`graffiti_pc_287_counterexample`, `graffiti_pc_308_counterexample`](GraffitiPC/TotalDomination/Coronas.lean) |
 | 310 | Proof | [`graffiti_pc_310`](GraffitiPC/TotalDomination/Transmission.lean) |
-| 320 | Proof | [`graffiti_pc_320`](GraffitiPC/TotalDomination/WellTotal.lean) |
-| 321 | Lean reduction and Python census | [`graffiti_pc_321_order_le_seven`](GraffitiPC/TotalDomination/SmallOrder.lean) |
-| 326 | Proof | [`graffiti_pc_326`](GraffitiPC/TotalDomination/MatchingBound.lean) |
-| 342 | Proof | [`graffiti_pc_342`](GraffitiPC/TotalDomination/Annihilation.lean) |
-| 343 | Proof | [`graffiti_pc_343`](GraffitiPC/TotalDomination/DegreeTwoSupports.lean) |
-| 344 | Proof | [`graffiti_pc_344`](GraffitiPC/TotalDomination/SupportComponents.lean) |
-| 358, 359 | Common counterexample | [`graffiti_pc_358_counterexample`, `graffiti_pc_359_counterexample`](GraffitiPC/TotalDomination/Caterpillar.lean) |
 
 ## Papers
 
@@ -34,7 +24,7 @@ Import `GraffitiPC` to use all results.
 | 183–185 | [Paper](paper/graffiti_pc_183_185.pdf) | [Source](paper/graffiti_pc_183_185.tex) |
 | 235 | [Proof note](paper/graffiti_pc_235.pdf) | [Source](paper/graffiti_pc_235.tex) |
 | 258–261 | [Proof note](paper/graffiti_pc_258_261.pdf) | [Source](paper/graffiti_pc_258_261.tex) |
-| 247, 281, 287, 300, 308, 310, 320–321, 326, 342–344, 358–359 | [Total domination](paper/wowii_total_domination.pdf) | [Source](paper/wowii_total_domination.tex) |
+| 310 and the isolated-support bounds | [Proof note](paper/wowii_total_domination.pdf) | [Source](paper/wowii_total_domination.tex) |
 
 The note on 258–261 includes an independent derivation of 261 and credits
 Liam Kinnally's earlier formal proof.
@@ -203,29 +193,26 @@ specified external neighborhoods each contain at most two vertices.
   Historical priority remains unestablished.
   [Kinnally's Lean theorem](https://github.com/liamkinnally/math/blob/551b13e8ce5c1b4b17b18e638cb8d86f27a98718/Main.lean)
 
-## Total domination
+## Transmission and isolated-support bounds
 
-The total-domination paper gives general proofs, infinite families of
-counterexamples, and references for the earlier refutations of all seven
-false conjectures. Lean certifies a representative graph for each
-refutation. For 281 and 300 the common witness is the 19-vertex member of
-the two-triangle family. For 287 the Lean witness is the 2-corona of the
-ten-leaf star.
+[Conjecture 310](GraffitiPC/TotalDomination/Transmission.lean) gives the upper
+bound $\lceil 1+\operatorname{Tdist}_{\min}(G)/3\rceil$ for finite connected graphs
+with at least two vertices. The earlier public calculation treats the
+2-corona case. [AI Village's source note](https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/255ac5b/notes/2026-08-25_wow2_last_untriaged_keys.md)
 
-The tree results use the exact [annihilation number of the complement](GraffitiPC/TotalDomination/Annihilation.lean)
-and the [support-vertex bound](GraffitiPC/TotalDomination/SupportBound.lean).
-If $L$ is the set of leaves, $S$ is the set of supports, and $q^*$ counts
-the isolated supports with one non-leaf neighbor, the latter gives
+The [isolated-support bounds](GraffitiPC/TotalDomination/SupportBound.lean)
+apply to non-star trees with at least three vertices. Let $L$ be the leaves
+and $S$ the support vertices. Let $q^*$ count the vertices isolated in
+$T[S]$ with exactly one non-leaf neighbor, and let $q$ count the vertices
+isolated in $T[S]$ of degree two in $T$. The inequalities are
 
-$$2\gamma_t(T) + |L| \le |V(T)| + |S| + q^*$$
+$$2\gamma_t(T) \le |V(T)|-|L|+|S|+q^* \le |V(T)|+q.$$
 
-for every non-star tree on at least three vertices.
-
-For 321, Lean proves the order bound and the [Python verifier](scripts/verify_total_domination.py)
-enumerates the remaining graphs. All sixteen graphs meeting the hypothesis
-are well totally dominated. The same script checks the minimum witness
-order for 358 and 359 by enumerating all 205,002 unlabelled trees of orders
-3 through 18. Run it with Python 3.10+ and NetworkX 3.x.
+The second estimate has a separate [Lean entry point](GraffitiPC/TotalDomination/DegreeTwoSupports.lean).
+The [Python verifier](scripts/verify_total_domination.py) checks the bounds
+and reproduces the count of strict improvements over the earlier bound of
+DeLaViña, Larson, Pepper and Waller on unlabelled trees of orders 4 through 15.
+Run it with Python 3.10+ and NetworkX 3.x.
 
 ```sh
 python3 scripts/verify_total_domination.py
@@ -279,5 +266,5 @@ Prior results are credited in the manuscript.
 [183–185 的 Lean 定理](GraffitiPC/Main.lean) · [235 的 Lean 定理](GraffitiPC/Proof235/Final.lean) ·
 [258–260 的 Lean 证明](GraffitiPC/Proof258To260/) · [183–185 的论文 PDF](paper/graffiti_pc_183_185.pdf)
 
-总支配数专题新增 6 个全称证明和 7 个反例的 Lean 验证。第 321 题由 Lean 证明阶数上界，再用 Python 完成有限枚举。
-[总支配数论文](paper/wowii_total_domination.pdf) · [Lean 源码](GraffitiPC/TotalDomination/)
+总支配数短文保留第 310 题的一般证明和非星树的孤立支撑点上界，均有 Lean 4 验证。
+[论文 PDF](paper/wowii_total_domination.pdf) · [Lean 源码](GraffitiPC/TotalDomination/)
