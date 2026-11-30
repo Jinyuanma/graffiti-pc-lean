@@ -1,0 +1,660 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{observation}[theorem]{Observation}
+\theoremstyle{definition}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\arabic{conjecture}}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\dist}{d}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\ecc}{ecc}
+\DeclareMathOperator{\maxine}{maxine}
+\DeclareMathOperator{\freq}{freq}
+\DeclareMathOperator{\Tdist}{Tdist}
+\DeclareMathOperator{\deven}{dist_{even}}
+\DeclareMathOperator{\davg}{dist_{avg}}
+\DeclareMathOperator{\eccavg}{ecc_{avg}}
+\newcommand{\gt}{\gamma_t}
+\newcommand{\Gb}{\overline{G}}
+\newcommand{\Tb}{\overline{T}}
+
+\title{Total domination in Graffiti.pc: proofs and counterexamples}
+\author{Jinyuanma}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+DeLaViña's catalogue \emph{Written on the Wall II} lists several hundred conjectures of the program
+Graffiti.pc, many of them bounds on the total domination number $\gt$.
+We give counterexamples to Conjectures 247, 281, 287, 300, 308, 358 and 359, and credit their earlier
+refutations. The examples for 281, 300 and 308 provide alternative constructions.
+In particular, the inequality $\gt(G)\ge 2p(G)$ for connected regular graphs ($p$ the path covering number),
+known for cubic graphs, fails for every even degree $r\ge 8$.
+We prove Conjectures 310, 320, 321, 326, 342, 343 and 344.
+For the last three we compute the annihilation number of the complement of a tree. Conjectures 342 and 344 then
+follow from a theorem of DeLaViña, Larson, Pepper and Waller. Conjecture 343 needs a sharper bound, which we prove:
+$\gt(T)\le\frac12\bigl(n-|L|+|S|+q^*\bigr)$ for non-star trees, where $q^*$ counts the isolated support vertices
+with exactly one non-leaf neighbor. This strengthens their bound, which has the number of all isolated support
+vertices in place of $q^*$.
+We also prove the even-diameter case of Conjecture 356, record the implication from Conjecture 350
+to 242, and give small counterexamples to four further entries as written.
+\end{abstract}
+
+\section{Introduction}
+
+Graffiti.pc, written by E.~DeLaViña, produces conjectured inequalities between graph invariants;
+its conjectures and their status are collected in the web catalogue \emph{Written on the Wall II}
+\cite{WOW}. In February 2007 and February 2009 the program produced a large number of conjectures on the
+total domination number of graphs and trees. Several of them were proved or refuted soon afterwards
+\cite{DLPWW07,DLPW09,HY14,DH16}, and in 2026 a large part of the remaining catalogue was attacked with the help of
+computer search and formal proof (see the Formal Conjectures repository \cite{FC}).
+
+We use an archived copy of the catalogue from 18 November 2024 and the current UHD PDF for
+the statements. Table~\ref{tab:summary} gives the results.
+
+Earlier public work refuted 281, 287 and 300 in July 2026 \cite{AIV281300,AIVaudit}, and
+247, 308, 358 and 359 in August 2026 \cite{AIV247,AIV308,AIV358}.
+The earlier construction for 247 is the same hub family as in
+Theorem~\ref{thm:247}. The report on 358 and 359 also gives minimum counterexample order 19.
+The earlier constructions for 281 and 300 use the 2-corona of two cliques joined by a bridge.
+For 308, the earlier family uses 2-coronas of cliques with one edge removed.
+A public note on 310 verifies the bound on the extremal 2-corona class \cite{AIV310}.
+Theorem~\ref{thm:310} covers every connected graph.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Conj. & Statement (abbreviated) & Result\\
+\midrule
+247 & $G$ regular $\Rightarrow \gt\ge 2p$ & false for each even degree $\ge 8$ (Thm.~\ref{thm:247})\\
+281 & $\gt\le \freq\lambda_{\min}(\Gb)+\mu(G)$ & false, infinite family (Thm.~\ref{thm:281})\\
+287 & $\gt\le k_{HH}+\mu(\Gb)$ & false, infinite family (Thm.~\ref{thm:287})\\
+300 & $\gt\le \frac12[n+\freq\lambda_{\min}(\Gb)]$ & false, infinite family (Thm.~\ref{thm:281})\\
+308 & $\gt\le \frac12[\maxine+\min|N_{\Gb}(e)|]$ & false, 15 vertices (Prop.~\ref{prop:308})\\
+358, 359 & trees: $\gt\ge\frac12\ecc(C)+\cdots$ & false; min.\ order 19 (Thm.~\ref{thm:358})\\
+310 & $\gt\le\lceil 1+\Tdist_{\min}/3\rceil$ & true (Thm.~\ref{thm:310})\\
+320, 321, 326 & conditions implying WTD & true (Thms.~\ref{thm:320}--\ref{thm:326})\\
+342, 343, 344 & trees: $\gt\le A(\Tb)+\cdots$ & true (Thm.~\ref{thm:342})\\
+\midrule
+269 & $C_4$-free $\Rightarrow\gt\ge\lceil1+\davg(C)\rceil$ & false (Zhu and Wang \cite{ZW269})\\
+356 & trees: $\gt\ge |C|\,\davg(L)$ & true for even diameter (Prop.~\ref{prop:356})\\
+242 & trees & follows from Conjecture 350 (Remark~\ref{rem:242})\\
+\bottomrule
+\end{tabular}
+\caption{Summary.}\label{tab:summary}
+\end{table}
+
+\paragraph{A remark on reading the catalogue.}
+Many statements in \cite{WOW} apply an invariant to the complement $\Gb$; in the HTML source this is
+an overline on $G$, which disappears in plain-text copies of the page. This affects Conjectures
+281, 287, 300, 302, 304, 305, 308, 309, 323--325, 328 and 342--344. Read without the overline, several of
+them fail on paths or cycles of order at most six (for instance 305 on $P_6$). With the overline, none of those we
+tested fails on a graph with at most eight vertices. All statements below are taken from the HTML source, together with the definitions linked
+from each entry.
+
+\section{Preliminaries}
+
+All graphs are finite and simple. For a vertex $v$ we write $N(v)$ and $N[v]=N(v)\cup\{v\}$, and for a set $S$,
+$N(S)=\bigcup_{v\in S}N(v)$ and $N[S]=N(S)\cup S$. A set $D$ is a \emph{total dominating set} (TDS) if every
+vertex has a neighbor in $D$; $\gt(G)$ is the minimum size of a TDS (defined when $G$ has no isolated vertex).
+Total domination was introduced by Cockayne, Dawes and Hedetniemi \cite{CDH80}; see \cite{HY13} for a survey.
+A graph is \emph{well totally dominated} (WTD) if all minimal total dominating sets have the same size.
+Distances are denoted $\dist(u,v)$, and for $S\ne\emptyset$, $\dist(v,S)=\min_{s\in S}\dist(v,s)$ and
+$\ecc(S)=\max_v\dist(v,S)$. The center $C$ and periphery $B$ are the sets of vertices of minimum and maximum
+eccentricity. In a tree, a \emph{leaf} has degree one and a \emph{support vertex} is adjacent to a leaf.
+
+We use the catalogue's invariants \cite{WOW}:
+\begin{itemize}
+\item the \emph{local independence} $\lambda_G(v)=\alpha(G[N(v)])$; $\freq\lambda_{\min}(H)$ and
+  $\freq\lambda_{\max}(H)$ are the numbers of vertices at which $\lambda_H$ attains its minimum and maximum;
+\item for an edge $e=uv$ of a graph $H$, $N_H(e)=N_H(u)\cup N_H(v)$;
+\item $\deven(v)$, the number of vertices at even distance from $v$ (including $v$);
+\item $\Tdist(v)=\sum_u\dist(u,v)$, with minimum $\Tdist_{\min}$ and maximum $\Tdist_{\max}$;
+\item $\maxine(G)$, the largest order of an independent set produced by the greedy procedure that repeatedly
+  deletes a vertex of maximum degree until no edge remains (largest over all choices of ties);
+\item $k_{HH}(G)$, the first step of the Havel--Hakimi process at which a zero appears: starting from the
+  non-increasing degree sequence, one step deletes the largest entry $d_1$, subtracts one from the next $d_1$
+  entries and re-sorts;
+\item the annihilation number $A(G)$, the largest $k$ such that the $k$ smallest degrees sum to at most $|E(G)|$;
+\item $\mu(G)$, the matching number, and $p(G)$, the minimum number of vertex-disjoint paths covering $V(G)$.
+\end{itemize}
+
+Two elementary observations about the complement are used repeatedly. Independent sets of $\Gb$ are cliques of
+$G$, and $N_{\Gb}(v)=V\setminus N_G[v]$, so
+\begin{equation}\label{eq:lambda}
+\lambda_{\Gb}(v)=\omega\bigl(G-N_G[v]\bigr).
+\end{equation}
+If $uv$ is an edge of $\Gb$ (a non-adjacent pair of $G$), then $u\in N_{\Gb}(v)$ and $v\in N_{\Gb}(u)$, and a
+vertex lies outside $N_{\Gb}(u)\cup N_{\Gb}(v)$ exactly when it is a common $G$-neighbor of $u$ and $v$; hence
+\begin{equation}\label{eq:Ne}
+|N_{\Gb}(uv)|=n-|N_G(u)\cap N_G(v)|.
+\end{equation}
+
+We use the following known results.
+\begin{itemize}
+\item[(K1)] (DeLaViña, Liu, Pepper, Waller, West \cite[Lemma 2, Lemma 3, Theorems 3--4]{DLPWW07}.)
+  If $G$ is connected with $n\ge 2$ and $D$ is a minimum TDS, then $G$ has a spanning tree in which $D$ is a
+  minimum TDS. Moreover $\gt\ge(\diam(G)+1)/2$, $\gt\ge\rad(G)$, and if $\gt=\rad(G)$ then $\gt$ is even.
+\item[(K2)] (Tutte--Berge \cite{Ber58}.) $\mu(G)\le \frac12\bigl(n-\mathrm{odd}(G-S)+|S|\bigr)$ for every $S\subseteq V(G)$,
+  where $\mathrm{odd}$ counts components of odd order.
+\end{itemize}
+
+For a graph $H$, the \emph{2-corona} $H\circ P_2$ is obtained by attaching to every vertex $v$ of $H$ a new path
+$v\,a_v\,b_v$.
+
+\begin{lemma}\label{lem:2corona}
+For every graph $H$ on $h\ge1$ vertices, $\gt(H\circ P_2)=2h$.
+\end{lemma}
+\begin{proof}
+Let $D$ be a TDS. The only neighbor of $b_v$ is $a_v$, so $a_v\in D$, and $a_v$ needs a neighbor in $D$, namely
+$v$ or $b_v$. The sets $\{v,a_v,b_v\}$ are disjoint, so $|D|\ge 2h$. Conversely
+$\bigcup_v\{v,a_v\}$ is a TDS.
+\end{proof}
+
+\section{Counterexamples}
+
+\subsection{Conjectures 281 and 300}
+
+\begin{conjecture}[281]
+If $G$ is connected with $n>2$, then $\gt(G)\le\freq\lambda_{\min}(\Gb)+\mu(G)$.
+\end{conjecture}
+\begin{conjecture}[300]
+If $G$ is connected with $n>2$, then $\gt(G)\le\frac12\bigl[n+\freq\lambda_{\min}(\Gb)\bigr]$.
+\end{conjecture}
+
+For $k\ge1$ let $G_k$ be the graph obtained from the path $h_1h_2\cdots h_k$ by attaching a path $h_ia_ib_i$ at
+every $h_i$, adding a vertex $w$ adjacent to $h_1$, and attaching two triangles $x_1y_1z_1$ and $x_2y_2z_2$ to $w$ by
+the edges $wx_1$ and $wx_2$. Thus $n(G_k)=3k+7$.
+
+\begin{theorem}\label{thm:281}
+For $k\ge1$: $\gt(G_k)=2k+3$, $\freq\lambda_{\min}(\overline{G_k})=1$ and $\mu(G_k)\le(3k+6)/2$.
+Consequently $G_k$ violates Conjectures 281 and 300 for every $k\ge3$, by at least $(k-2)/2$.
+\end{theorem}
+\begin{proof}
+\emph{Total domination.} As in Lemma~\ref{lem:2corona}, every TDS $D$ contains at least two of
+$h_i,a_i,b_i$ for each $i$. The neighbors of $y_1$ are $x_1,z_1$ and those of $z_1$ are $x_1,y_1$. If $x_1\notin D$,
+then $y_1,z_1\in D$; if $x_1\in D$, then $x_1$ needs a neighbor in $D$, which is $y_1$, $z_1$ or $w$.
+The same holds for the second triangle. So $D$ contains at least three vertices of
+$\{w,x_1,y_1,z_1,x_2,y_2,z_2\}$, and $\gt(G_k)\ge 2k+3$. The set $\{h_i,a_i:1\le i\le k\}\cup\{w,x_1,x_2\}$ is a TDS.
+
+\emph{Local independence of the complement.} The only triangles of $G_k$ are $T_1=x_1y_1z_1$ and $T_2=x_2y_2z_2$,
+and $G_k$ has no $K_4$. A closed neighborhood $N[v]$ meets $T_j$ only if $v\in T_j\cup\{w\}$, so for $v\ne w$ the
+graph $G_k-N[v]$ contains $T_1$ or $T_2$ and \eqref{eq:lambda} gives $\lambda_{\overline{G_k}}(v)=3$.
+For $v=w$, $G_k-N[w]$ contains the edge $y_1z_1$ but no triangle, so $\lambda_{\overline{G_k}}(w)=2$.
+Hence the minimum $2$ is attained only at $w$.
+
+\emph{Matching number.} $G_k-w$ has the two odd components $T_1,T_2$, so (K2) with $S=\{w\}$ gives
+$\mu(G_k)\le(n-1)/2=(3k+6)/2$.
+
+For 300 the right side is $(3k+8)/2$, and for 281 it is at most $1+(3k+6)/2=(3k+8)/2$; both are less than
+$2k+3$ when $k\ge3$.
+\end{proof}
+
+The member $G_3$ has 16 vertices, $\gt=9$ and $\freq\lambda_{\min}(\Gb)=1$. A matching of size~7
+uses $a_i b_i$ for each $i$, $h_1h_2$, $wx_1$, $y_1z_1$ and $y_2z_2$.
+
+\subsection{Conjecture 287}
+
+\begin{conjecture}[287]
+If $G$ is connected with $n>2$, then $\gt(G)\le k_{HH}(G)+\mu(\Gb)$.
+\end{conjecture}
+
+\begin{theorem}\label{thm:287}
+Let $S_m=K_{1,m}\circ P_2$. Then $\gt(S_m)=2(m+1)$ and $k_{HH}(S_m)=2+\lceil(m-2)/3\rceil$ for $m\ge2$.
+Hence $S_m$ violates Conjecture 287 for $m=8$ and for all $m\ge10$; the excess is at least $(m-9)/6$.
+\end{theorem}
+\begin{proof}
+The first claim is Lemma~\ref{lem:2corona}. The degree sequence of $S_m$ is $(m+1,2^{2m+1},1^{m+1})$
+(exponents denote multiplicities). The first Havel--Hakimi step removes $m+1$ and lowers $m+1$ of the twos,
+leaving $(2^{m},1^{2m+2})$ without a zero. Afterwards, a step applied to $(2^x,1^y)$ with $x\ge3$ removes a two and
+lowers two further twos, giving $(2^{x-3},1^{y+2})$ without a zero; if $x\le 2$ a one is lowered and a zero
+appears. Starting from $x=m$ at step two, the first zero appears at step $2+\lceil(m-2)/3\rceil$.
+Finally $\mu(\overline{S_m})\le\lfloor n/2\rfloor=\lfloor3(m+1)/2\rfloor$, so
+\[
+\gt(S_m)-k_{HH}(S_m)-\mu(\overline{S_m})\ \ge\ 2m-\left\lceil\tfrac{m-2}{3}\right\rceil-\left\lfloor\tfrac{3(m+1)}{2}\right\rfloor,
+\]
+which equals $1$ for $m=8$ and is at least $2m-\frac m3-\frac{3(m+1)}2=\frac{m-9}{6}>0$ for $m\ge10$.
+\end{proof}
+
+The witness $S_8$ has 27 vertices, where $\gt=18$, $k_{HH}=4$ and $\mu(\overline{S_8})\le 13$.
+
+\subsection{Conjecture 308}
+
+\begin{conjecture}[308]
+If $G$ is connected with $n>2$, then
+\[
+\gt(G)\le\frac12\bigl[\maxine(G)+\min_{e\in E(\Gb)}|N_{\Gb}(e)|\bigr].
+\]
+\end{conjecture}
+
+\begin{proposition}\label{prop:308}
+Let $W$ be the wheel consisting of a hub $c$ joined to a $4$-cycle $v_1v_2v_3v_4$, and $G=W\circ P_2$ ($15$ vertices).
+Then $\gt(G)=10$, $\maxine(G)=7$ for every choice of ties, and $\min_{e\in E(\Gb)}|N_{\Gb}(e)|=12$; so
+Conjecture 308 fails, since $(7+12)/2<10$.
+\end{proposition}
+\begin{proof}
+$\gt(G)=10$ by Lemma~\ref{lem:2corona}. By \eqref{eq:Ne} the minimum equals $15$ minus the largest number of common
+neighbors of a non-adjacent pair. The pairs $v_1,v_3$ and $v_2,v_4$ have the three common neighbors $c$ and two rim
+vertices, and every other non-adjacent pair has at most one common neighbor; so the minimum is $12$.
+
+For $\maxine$, the hub (degree $5$) is deleted first. Then the rim vertices have degree $3$ and all other vertices
+degree at most $2$; a rim vertex, say $v_1$, is deleted, after which $v_3$ is the unique vertex of degree $3$ and is
+deleted. Now $v_2,v_4$ have degree $1$, the vertices $a_{v_2},a_{v_4}$ have degree $2$ and all others degree at most $1$,
+so $a_{v_2}$ and $a_{v_4}$ are deleted (in either order). The remaining edges $a_cb_c$, $a_{v_1}b_{v_1}$, $a_{v_3}b_{v_3}$
+are disjoint, and one endpoint of each is deleted. Every run deletes $1+2+2+3=8$ vertices, so $\maxine(G)=7$.
+\end{proof}
+
+
+
+\subsection{Conjecture 247}
+
+\begin{conjecture}[247]
+If $G$ is a connected regular graph, then $\gt(G)\ge 2p(G)$.
+\end{conjecture}
+
+The inequality is easy for degrees $1$ and $2$, and DeLaViña, Liu, Pepper, Waller and West proved it for cubic graphs
+\cite[Theorem 8]{DLPWW07}; it also follows for cubic graphs from Reed's bound $p\le(n+2)/9$ \cite{Ree96}, as noted
+in \cite{West}.
+
+For even $r\ge4$ let $H_r$ consist of a vertex $u$ and $r/2$ disjoint copies $Q_1,\dots,Q_{r/2}$ of $K_{r+1}-e$,
+where $u$ is joined to both ends of the deleted edge of each copy.
+
+\begin{theorem}\label{thm:247}
+$H_r$ is a connected $r$-regular graph on $1+r(r+1)/2$ vertices with $\gt(H_r)=r/2+1$ and $p(H_r)=r/2-1$.
+Hence $2p(H_r)-\gt(H_r)=r/2-3>0$ for every even $r\ge8$; for $r=8$ the graph has $37$ vertices,
+$\gt=5$ and $p=3$.
+\end{theorem}
+\begin{proof}
+Regularity is immediate: in each copy the two ends of the deleted edge have degree $r-1$ inside the copy plus the edge
+to $u$, and $u$ has two neighbors in each of the $r/2$ copies.
+
+Each copy contains vertices all of whose neighbors lie in the copy, so a TDS meets every copy. If a TDS $D$ had
+exactly one vertex in each copy and $u\notin D$, that vertex would have no neighbor in $D$. Hence
+$\gt\ge r/2+1$, and $\{u\}\cup\{\text{one end of the deleted edge in each copy}\}$ is a TDS.
+
+The components of $H_r-u$ are the copies. A path of a path cover that avoids $u$ lies inside one copy, and the path
+through $u$ meets at most two copies. So at least $r/2-2$ copies need their own path, and $p\ge r/2-1$.
+Since $K_{r+1}-e$ has a Hamiltonian path between the ends of the deleted edge, one path can traverse $Q_1$, $u$ and
+$Q_2$, and one path covers each remaining copy; hence $p=r/2-1$.
+\end{proof}
+
+\subsection{Conjectures 358 and 359}
+
+\begin{conjecture}[358, 359]
+Let $T$ be a tree on $n>2$ vertices with center $C$ and support set $S$, and $L$ its set of leaves. Then
+$\gt(T)\ge\frac12\ecc(C)+i(T)$ (Conjecture 358), and $\gt(T)\ge\frac12\ecc(C)+c(T[S\cup L])$
+(Conjecture 359), where $i(T)$ is the number of isolated vertices of $T[S]$ and $c$ counts components.
+\end{conjecture}
+
+For $p\ge1$ let $\Lambda_p$ be the caterpillar whose spine is a path $u_0u_1\cdots u_{5p+2}$ and in which exactly the
+spine vertices $u_{5j}$ and $u_{5j+2}$ ($0\le j\le p$) carry one pendant leaf each. So the spine pattern is
+$(\mathrm{s}\cdot\mathrm{s}\cdot\cdot)^p\,\mathrm{s}\cdot\mathrm{s}$, and $n(\Lambda_p)=7p+5$.
+
+\begin{theorem}\label{thm:358}
+$\gt(\Lambda_p)=3(p+1)$, all $2(p+1)$ support vertices are isolated in $T[S]$, and $\diam(\Lambda_p)=5p+4$.
+Consequently $\Lambda_p$ violates Conjectures 358 and 359 for every $p\ge2$, by at least $(p-1)/4$.
+The witness $\Lambda_2$ has 19 vertices, and every tree with at most 18 vertices satisfies both conjectures.
+\end{theorem}
+\begin{proof}
+Consecutive supports are at distance $2$ or $3$ along the spine, so $T[S]$ has no edges and
+$i(T)=c(T[S\cup L])=2(p+1)$. Every support lies in every TDS. Call $\{u_{5j},u_{5j+2}\}$ the $j$-th group. A vertex
+adjacent to supports from two different groups would be adjacent to two vertices at distance at least $3$, which is
+impossible, and supports are not adjacent to each other. So each group needs its own non-support dominator, and
+$\gt\ge 2(p+1)+(p+1)$. The supports together with $\{u_{5j+1}\}$ form a TDS: $u_{5j+3}$ and $u_{5j+4}$ are adjacent to
+$u_{5j+2}$ and $u_{5j+5}$.
+
+The leaves at $u_0$ and $u_{5p+2}$ are at distance $5p+4$, and this is the diameter. In a tree, every vertex is within
+$\lfloor\diam/2\rfloor$ of the center, with equality attained, so $\ecc(C)=\lfloor(5p+4)/2\rfloor\ge(5p+3)/2$. Therefore
+\[
+\tfrac12\ecc(C)+2(p+1)-\gt(\Lambda_p)\ \ge\ \tfrac{5p+3}{4}-(p+1)=\tfrac{p-1}{4}>0\qquad(p\ge2).
+\]
+The last sentence of the theorem is a computer check (Section~\ref{sec:computation}).
+\end{proof}
+
+Explicitly, $\Lambda_2$ has spine $u_0\cdots u_{12}$ with leaves at $u_0,u_2,u_5,u_7,u_{10},u_{12}$; here $\gt=9$
+while the right sides equal $\frac12\cdot7+6=9.5$.
+
+\section{Proofs}
+
+\subsection{Conjecture 310}
+
+\begin{conjecture}[310]
+If $G$ is connected with $n>2$, then $\gt(G)\le\lceil1+\Tdist_{\min}(G)/3\rceil$.
+\end{conjecture}
+
+\begin{lemma}\label{lem:rooted}
+Let $T$ be a tree with $n\ge2$ vertices rooted at $r$, and let $\sigma(T)=\sum_v\operatorname{depth}(v)$. Then
+$\gt(T)\le\lceil1+\sigma(T)/3\rceil$.
+\end{lemma}
+\begin{proof}
+We use induction on $n$; let $h$ be the height of $T$.
+If $h=1$, $T$ is a star rooted at its center: $\gt=2$ and $\sigma=n-1\ge1$, so $\lceil1+\sigma/3\rceil\ge2$.
+If $h=2$, let $A$ be the set of depth-$1$ vertices that have children ($|A|=k\ge1$). The set $\{r\}\cup A$ is a TDS, and
+$\sigma\ge k\cdot1+k\cdot2=3k$.
+
+Let $h\ge3$. Choose a vertex $x$ of depth $h$, its parent $p$ and its grandparent $g$, which has depth $h-2\ge1$. All
+children of $g$ have depth $h-1$, and all grandchildren have depth $h$ and are leaves. Let $A_g$ be the set of children
+of $g$ that have children ($|A_g|=k\ge1$, as $p\in A_g$). Then $D_g=\{g\}\cup A_g$ totally dominates the subtree $T_g$
+rooted at $g$, and $D_g$ also dominates the parent of $g$. The vertices of $T_g$ contribute at least
+$(h-2)+k(h-1)+kh\ge 1+5k\ge3(k+1)$ to $\sigma(T)$.
+
+If $T'=T-V(T_g)$ is the root alone, then $D_g$ is a TDS of $T$ and $|D_g|=k+1\le1+\sigma(T)/3$. Otherwise $T'$ is a tree
+rooted at $r$ with the same depths, and the union of $D_g$ with a minimum TDS of $T'$ is a TDS of $T$. So by induction
+\[
+\gt(T)\le\left\lceil1+\tfrac{\sigma(T')}3\right\rceil+k+1=\left\lceil1+\tfrac{\sigma(T')+3(k+1)}3\right\rceil\le\left\lceil1+\tfrac{\sigma(T)}3\right\rceil.\qedhere
+\]
+\end{proof}
+
+\begin{theorem}\label{thm:310}
+For every connected graph $G$ with $n\ge2$, $\gt(G)\le\lceil1+\Tdist_{\min}(G)/3\rceil$. In particular,
+Conjecture 310 holds.
+\end{theorem}
+\begin{proof}
+Let $v$ attain $\Tdist_{\min}$ and let $T$ be a breadth-first spanning tree rooted at $v$. Depths in $T$ are distances
+from $v$ in $G$, so $\sigma(T)=\Tdist(v)$. A TDS of a spanning subgraph is a TDS of $G$. Apply Lemma~\ref{lem:rooted}.
+\end{proof}
+
+The bound is attained, for example, by $P_3$, $P_5$, $P_6$, $C_3$, $C_5$, $C_6$, $K_{1,3}$ and $K_4$.
+
+\subsection{Three sufficient conditions for well total domination}
+
+\begin{conjecture}[320, 321, 326]
+Let $G$ be connected with $n>1$. Each of the following implies that $G$ is WTD:
+(320) $\max_v\deven(v)=\Tdist_{\min}(G)$;
+(321) $\eccavg(G)\ge\frac13\Tdist_{\max}(G)$;
+(326) $3\mu(G)\le|E(G[S_2])|$, where $S_2$ is the set of vertices of degree two.
+\end{conjecture}
+
+\begin{theorem}\label{thm:320}
+Conjecture 320 holds. If $\deven(v)$ is read as excluding $v$ itself, its hypothesis is never satisfied.
+\end{theorem}
+\begin{proof}
+Every $v$ has a neighbor, which lies at odd distance, so $\deven(v)\le n-1$; and $\Tdist(u)\ge n-1$, with equality exactly
+when $u$ is adjacent to all other vertices. Equality in the hypothesis therefore needs a universal vertex $u$ and a vertex
+$w$ with exactly one vertex at odd distance, that is, $\deg w=1$. For $n=2$, $G=K_2$ is WTD. For $n\ge3$ the neighbor of $w$
+is $u$, so every TDS contains $u$. If $D$ is a minimal TDS and $x\in D$ is a neighbor of $u$, then $\{u,x\}$ is already a TDS,
+so $D=\{u,x\}$. All minimal TDSs have size $2$. Under the other reading $\deven(v)\le n-2<\Tdist_{\min}$.
+\end{proof}
+
+\begin{theorem}\label{thm:321}
+Conjecture 321 holds. Its hypothesis forces $n\le7$, and exactly sixteen connected graphs satisfy it.
+\end{theorem}
+\begin{proof}
+Let $D=\diam(G)$ and let $v$ be a vertex of eccentricity $D$ with a shortest path $v=x_0,x_1,\dots,x_D$. Then
+$\Tdist_{\max}\ge\Tdist(v)\ge\sum_{i=1}^{D}i+(n-1-D)=\binom{D+1}2+n-1-D$, while $\eccavg(G)\le D$. The hypothesis gives
+$3D\ge\binom{D+1}{2}+n-1-D$, i.e.\ $n\le1+D(7-D)/2\le7$. A computer check of all connected graphs on at most seven vertices
+finds sixteen graphs satisfying the hypothesis (Table~\ref{tab:321}), all of them WTD.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+$n$ & graphs (by name or degree sequence)\\
+\midrule
+2, 3 & $K_2$; $P_3$, $K_3$\\
+4 & $K_{1,3}$, $P_4$, $C_4$, $K_4$, paw $(3,2,2,1)$, diamond $(3,3,2,2)$\\
+5 & $C_5$; $(3,3,2,2,2)$ twice; $(3,3,3,3,2)$; $(4,3,3,3,3)$\\
+6 & $C_6$; octahedron $K_{2,2,2}$\\
+\bottomrule
+\end{tabular}
+\caption{The connected graphs satisfying the hypothesis of Conjecture 321. All are well totally dominated.}\label{tab:321}
+\end{table}
+
+\begin{theorem}\label{thm:326}
+The only connected graph with $n>1$ satisfying $3\mu(G)\le|E(G[S_2])|$ is $K_3$; in particular Conjecture 326 holds.
+\end{theorem}
+\begin{proof}
+$H=G[S_2]$ has maximum degree at most two, so its components are isolated vertices, paths and cycles. A path with
+$e\ge1$ edges has matching number $\lceil e/2\rceil>e/3$, and a cycle $C_\ell$ has $3\lfloor\ell/2\rfloor\ge\ell$ with
+equality only for $\ell=3$. Hence $3\mu(G)\ge3\mu(H)\ge|E(H)|$, and the hypothesis forces equality throughout: every
+component of $H$ is an isolated vertex or a triangle. A triangle of degree-two vertices is a component of $G$, so then
+$G=K_3$. Otherwise $|E(H)|=0$, so $\mu(G)=0$, which is impossible for a connected graph with $n>1$. And $K_3$ is WTD.
+\end{proof}
+
+\subsection{Conjectures 342, 343 and 344}
+
+Let $T$ be a tree with leaf set $L$ ($\ell=|L|$) and support set $S$ ($s=|S|$). Let $S_{\rm iso}$ be the set of
+supports with no support neighbor ($i=|S_{\rm iso}|$, the number of isolated vertices of $T[S]$), and let $c_2$ be the
+number of components of $T[D_2]$, where $D_2$ is the set of degree-two vertices.
+
+\begin{conjecture}[342, 343, 344]
+Let $T$ be a tree on $n>2$ vertices. Then
+(342) $\gt\le A(\Tb)+\lceil i/2\rceil$;
+(343) if $D_2\ne\emptyset$, then $\gt\le A(\Tb)+\lceil c_2/2\rceil$;
+(344) $\gt\le A(\Tb)-1+c(T[N(L)\cup L])$.
+\end{conjecture}
+
+\begin{lemma}\label{lem:Abar}
+For a tree $T$ with $n\ge3$, $A(\Tb)=\lfloor n/2\rfloor$, plus one if $n$ is odd and $\ell\ge(n-1)/2$.
+\end{lemma}
+\begin{proof}
+The degrees of $\Tb$ are $n-1-d_T(v)$ and $|E(\Tb)|=\binom{n-1}2$. If $S_k$ denotes the sum of the $k$ largest degrees of
+$T$, then $k$ vertices of smallest $\Tb$-degree have degree sum $k(n-1)-S_k$, so $A(\Tb)\ge k$ if and only if
+\[
+S_k\ \ge\ (n-1)\Bigl(k-\tfrac{n-2}{2}\Bigr).
+\]
+The difference of the two sides is non-increasing in $k$, because degrees are at most $n-1$.
+For $k\le(n-2)/2$ the inequality is trivial.
+If $n$ is even, $k=n/2$ requires $S_{n/2}\ge n-1$, which holds because the larger half of the degrees has at least the
+average sum; and $k=n/2+1$ requires $S_k\ge2(n-1)$, which fails because the remaining $n/2-1$ degrees are positive.
+If $n$ is odd, $k=(n-1)/2$ requires only $S_k\ge(n-1)/2$.
+For $k=(n+1)/2$ the inequality reads $S_k\ge\frac32(n-1)$. Since the other $(n-1)/2$ degrees are at least $1$, we have
+$S_k\le2(n-1)-\frac{n-1}2$, with equality iff those degrees are all $1$, i.e.\ iff $\ell\ge(n-1)/2$.
+For $k=(n+3)/2$ the requirement $S_k\ge\frac52(n-1)$ is impossible.
+\end{proof}
+
+\begin{lemma}[mod-4 levels]\label{lem:mod4}
+Let $H$ be a forest, $X\subseteq V(H)$ a set of vertices of degree at least two, and $F\subseteq V(H)$. Then there is
+$Y\subseteq V(H)$ such that every vertex of $X$ has a neighbor in $Y$ and $|Y\setminus F|\le\frac12|V(H)\setminus F|$.
+\end{lemma}
+\begin{proof}
+Root each component of $H$ at a leaf; leaves are not in $X$. For $j\in\mathbb Z_4$ let $Y_j$ be the set of vertices
+whose depth is congruent to $j$ or $j+1$ modulo $4$. A vertex $x\in X$ at depth $t$ is not a root, so it has a parent at depth
+$t-1$ and, having degree at least two, a child at depth $t+1$. The residues of $t-1$ and $t+1$ are $\{0,2\}$ or $\{1,3\}$, and
+$\{j,j+1\}$ contains exactly one even and one odd residue. Hence exactly one of $t\pm1$ lies in $\{j,j+1\}$, and $x$ has a
+neighbor in $Y_j$. Every vertex lies in exactly two of the four sets, so $\sum_j|Y_j\setminus F|=2|V(H)\setminus F|$,
+and some $Y_j$ satisfies the bound.
+\end{proof}
+
+DeLaViña, Larson, Pepper and Waller \cite[Theorems 4 and 1]{DLPW10} proved that $\gt(T)\le\frac12(n+i)$ for every tree
+with $n\ge3$ (this was Graffiti.pc's Conjecture 332). For non-star trees they also proved
+$\gt(T)\le\frac12(n-\ell+s+i)$, obtained by first deleting all but one leaf at each support vertex. Both bounds improve
+the bound $\gt(T)\le\frac12(n+s)$ of Chellali and Haynes \cite{CH04,CH06}. We need the following strengthening.
+
+\begin{theorem}\label{thm:lemmaA}
+Let $T$ be a tree with $n\ge3$ that is not a star. Let $q^*$ be the number of vertices of $S_{\rm iso}$ with exactly one
+non-leaf neighbor, and $q$ the number of vertices of $S_{\rm iso}$ of degree two. Then
+\[
+\gt(T)\ \le\ \tfrac12\bigl(n-\ell+s+q^*\bigr)\ \le\ \tfrac12(n+q).
+\]
+\end{theorem}
+\begin{proof}
+Since $T$ is not a star, every support has a non-leaf neighbor. Let $W=V\setminus(L\cup S)$; the non-leaf neighbors of a
+vertex of $S_{\rm iso}$ lie in $W$.
+\begin{itemize}
+\item Let $Q\subseteq S_{\rm iso}$ consist of the vertices with exactly one neighbor in $W$, let $w_u$ be that neighbor,
+  and let $R=\{w_u:u\in Q\}$.
+\item Let $W_0=\{w\in W:N(w)\cap S=\emptyset\}$.
+\item Let $X=\bigl(W_0\cup(S_{\rm iso}\setminus Q)\bigr)\setminus N(R)$ and $H=T[(W\cup S_{\rm iso})\setminus R]$.
+\end{itemize}
+Vertices of $X$ have no neighbor in $R$. A vertex of $X\cap W_0$ is neither a leaf nor a support and has no neighbor in $S$,
+so all of its at least two neighbors lie in $W\setminus R$. A vertex of $X\setminus W_0$ lies in $S_{\rm iso}\setminus Q$,
+so it has at least two neighbors in $W$, none of them in $R$. Hence $X$ consists of vertices of degree at least two in
+$H$. Lemma~\ref{lem:mod4} with $F=S_{\rm iso}$ gives $Y$ with $X\subseteq N(Y)$ and $|Y\cap W|\le\frac12(|W|-|R|)$.
+
+Put $D=S\cup R\cup(Y\cap W)$. Then $D$ is a TDS:
+\begin{itemize}
+\item leaves are dominated by their supports;
+\item supports outside $S_{\rm iso}$ are dominated by a support neighbor;
+\item vertices of $Q$ are dominated by $R$;
+\item vertices of $W\setminus W_0$ are dominated by $S$;
+\item a vertex of $W_0$ or of $S_{\rm iso}\setminus Q$ is either adjacent to $R$, or lies in $X$ and has a neighbor in $Y$.
+  That neighbor lies in $W$, since such vertices have all their non-leaf neighbors in $W$.
+\end{itemize}
+Thus $2|D|\le2s+|W|+|R|$. The non-leaf neighbors of a vertex of $S_{\rm iso}$ are exactly its neighbors in $W$, so
+$|Q|=q^*$ and $|R|\le q^*$. Since $n=\ell+s+|W|$, we get $2|D|\le n-\ell+s+q^*$.
+
+For the second inequality, write $Q=Q_1\cup Q_2$. Here $Q_1$ is the set of vertices of $Q$ with exactly one leaf; these are
+precisely the degree-two vertices of $S_{\rm iso}$, so $|Q_1|=q$. Every support has a leaf and each vertex of $Q_2$ has at least
+two, so $\ell-s\ge|Q_2|=q^*-q$.
+\end{proof}
+
+Since $q\le q^*\le i$, Theorem~\ref{thm:lemmaA} strengthens both bounds of \cite{DLPW10}. The first inequality is strict
+whenever some isolated support vertex has at least two non-leaf neighbors. Among the $13{,}173$ non-star trees with $4$ to $15$
+vertices, it is strictly smaller than the bound of \cite[Theorem 1]{DLPW10} for $3{,}279$. For example, take a vertex $u$ with one pendant leaf and two pendant
+paths $u\,w_j\,x_j\,y_j$ ($j=1,2$). Then $n=8$, $\gt=5$ and $q^*=2<3=i$; Theorem~\ref{thm:lemmaA} gives $5$, while
+\cite[Theorem 1]{DLPW10} gives $5.5$.
+Both inequalities are sharp, for instance for the 2-corona of every path with at least two vertices
+(there $q=q^*=n/3$ and $\gt=2n/3$).
+Conjectures 342--344 use the annihilation number of the \emph{complement}. For $T$ itself, Desormeaux, Haynes and
+Henning \cite{DHH13} proved $\gt(T)\le A(T)+1$.
+
+\begin{theorem}\label{thm:342}
+Conjectures 342, 343 and 344 hold.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:Abar}, $A(\Tb)\ge\lfloor n/2\rfloor$.
+
+(342) By \cite[Theorem 4]{DLPW10}, $\gt\le\lfloor(n+i)/2\rfloor\le\lfloor n/2\rfloor+\lceil i/2\rceil$.
+
+For (343) and (344), first let $T$ be a star. Then $\gt=2$ and $c(T[N(L)\cup L])=1$. Moreover $D_2\ne\emptyset$ only for $P_3$,
+and $A(\overline{P_3})=2$. So both inequalities follow from $\lfloor n/2\rfloor\ge2$ for $n\ge4$. Consider a non-star tree $T$.
+
+(343) A degree-two vertex of $S_{\rm iso}$ has one leaf and one non-leaf neighbor. So it is an end of its component in
+$T[D_2]$, and beyond it lies a leaf. If a component of $T[D_2]$ contained two such vertices, $T$ would be a path. Hence
+$q\le c_2$ unless $T$ is a path. For a tree with a branching vertex, Theorem~\ref{thm:lemmaA} gives
+$\gt\le\lfloor(n+c_2)/2\rfloor\le\lfloor n/2\rfloor+\lceil c_2/2\rceil$. For a path,
+$\gt(P_n)=\lfloor n/2\rfloor+\lceil n/4\rceil-\lfloor n/4\rfloor\le\lfloor n/2\rfloor+1$ \cite{HY13} and $c_2=1$.
+
+(344) Each leaf is attached to its support, so $c:=c(T[N(L)\cup L])=c(T[S])\ge\max(i,1)$. If $c\ge i+1$ then
+$c-1\ge i\ge\lceil i/2\rceil$. If $c=i\ge2$ then $c-1\ge\lceil i/2\rceil$. If $c=i=1$, $T$ is a star. In each case
+(344) follows from (342).
+\end{proof}
+
+Thus Conjectures 342 and 344 are consequences of \cite[Theorem 4]{DLPW10} once $A(\Tb)$ is computed. For Conjecture 343
+the bounds of \cite{DLPW10} do not suffice. Let $T$ be obtained from the paths $u\,a_1a_2a_3a_4$ and $u\,b_1b_2b_3$ by adding a
+leaf at $u$ ($n=9$). Then $i=3$, $c_2=2$ and $\gt=5=A(\Tb)+\lceil c_2/2\rceil$, while
+$\lfloor\frac12(n-\ell+s+i)\rfloor=6$. Theorem~\ref{thm:lemmaA} gives $\lfloor 5.5\rfloor=5$ because $q^*=2$.
+
+\section{Related conjectures and catalogue remarks}
+
+\begin{conjecture}[269]
+If $G$ is a connected $C_4$-free graph, then $\gt(G)\ge\lceil1+\davg(C)\rceil$, where $\davg(C)$ is the average of the
+nonzero distances between center vertices ($0$ if $|C|=1$).
+\end{conjecture}
+
+Zhu and Wang \cite{ZW269} refuted Conjecture 269 and proved that every
+counterexample satisfies $\gt=\rad=4$. We include the following elementary
+partial bound to explain the radius obstruction.
+
+\begin{theorem}\label{thm:269}
+Conjecture 269 holds whenever $\rad(G)<\gt(G)$ or $\gt(G)=2$. In the remaining case, $\gt=\rad$ is even and at least $4$.
+\end{theorem}
+\begin{proof}
+All centers have eccentricity $\rad(G)$, so $\davg(C)\le\rad$, and the conjecture amounts to $\davg(C)\le\gt-1$. This
+holds if $\rad<\gt$. By (K1), $\rad\le\gt$, and equality forces $\gt$ to be even.
+
+Let $\gt=\rad=2$ and let $\{u,v\}$ be a TDS. Then $uv$ is an edge and $N(u)\cup N(v)=V$. Put $Z=N(u)\cap N(v)$, which has
+at most one vertex because $G$ is $C_4$-free, $A=N(u)\setminus N[v]$ and $B'=N(v)\setminus N[u]$. If $A=\emptyset$, then
+$v$ is universal and $\rad=1$; so $A,B'\ne\emptyset$. For $x\in A$ and $y\in B'$:
+\begin{itemize}
+\item $xy\in E$ would close the $4$-cycle $xyvu$;
+\item a common neighbor of $x$ and $y$ in $A\cup Z$ would close a $4$-cycle through $u$ and $v$, and one in $B'$ likewise;
+\item $u$ and $v$ are not common neighbors.
+\end{itemize}
+So $\dist(x,y)\ge3$, and no vertex of $A\cup B'$ is a center. The centers lie in the clique $\{u,v\}\cup Z$, so
+$\davg(C)\le1$.
+\end{proof}
+
+\begin{conjecture}[356]
+If $T$ is a tree on $n>2$ vertices with center $C$ and leaf set $L$, then $\gt(T)\ge|C|\,\davg(L)$, where $\davg(L)$
+is the average of $\dist(v,L)$ over the non-leaves $v$.
+\end{conjecture}
+
+\begin{proposition}\label{prop:356}
+Conjecture 356 holds when $\diam(T)$ is even.
+\end{proposition}
+\begin{proof}
+Let $d=\diam(T)$; then $|C|=1$. A non-leaf $v$ has two branches, each containing leaves only at distance at least
+$\dist(v,L)$ from $v$, so $d\ge2\dist(v,L)$. Hence $\davg(L)\le d/2<(d+1)/2\le\gt$ by (K1).
+\end{proof}
+
+For odd diameter the conjecture reads $\gt(T)\ge2\,\davg(L)$; it holds for all trees with at most $18$ vertices.
+
+\begin{remark}\label{rem:242}
+Conjecture 242 asserts $\gt(T)\ge\frac12[c(T[N[D_2]])+\eccavg(T)]$ for trees. Conjecture 350,
+$\gt(T)\ge\frac12[\diam(T)+c(T[N(D_2)\cup D_2])]$, is marked in \cite{WOW} as proved by Hongxing Jiang (2012). Since
+$N(D_2)\cup D_2=N[D_2]$ and $\eccavg\le\diam$, Conjecture 242 follows. We have not been able to locate Jiang's proof.
+\end{remark}
+
+\paragraph{Entries that are false as transcribed.}
+With the definitions linked from the catalogue, four tree entries fail on very small trees:
+\begin{itemize}
+\item 341 ($\gt\le\lceil\frac12A(T)\rceil\,\sigma(T)$, $\sigma$ the second smallest degree) fails on $P_3$;
+\item 374 ($\gt\ge\davg(B)+\mathrm{median}(T)$) fails on $P_4$;
+\item 375 ($\gt\ge\ecc(B)+\text{lower median}(T)$) fails on $P_5$;
+\item 378 ($\gt\ge c(T[M])+\davg(D_2)$, $M$ the maximum-degree vertices) fails on the spider with legs of lengths $1,1,2$.
+\end{itemize}
+These examples concern the displayed statements with the catalogue's linked definitions.
+
+\section{Computation and formal verification}\label{sec:computation}
+
+The accompanying Python script enumerates the connected graphs of orders two through seven for
+Theorem~\ref{thm:321}. It builds each order by extending representatives of the previous order with
+every possible neighborhood of the new vertex, then removes isomorphic duplicates. For
+Theorem~\ref{thm:358} it enumerates the 205,002 unlabelled trees of orders three through eighteen. The tree calculation uses a rooted dynamic program with states recording whether
+a vertex is selected and whether a child dominates it. A separate brute-force search checks the
+dynamic program on small trees. The script also checks the strict-improvement count in
+Theorem~\ref{thm:lemmaA} and the finite range given for Conjecture 356.
+
+The Lean development proves 310, 320, 326 and 342--344, and checks a representative
+counterexample for each of 247, 281, 287, 300, 308, 358 and 359. It also checks the complement
+annihilation formula, the support bounds and the reduction of 321 to at most seven vertices.
+The finite enumeration for 321 and the minimum-order census for 358 and 359 run in Python.
+See the \href{https://github.com/Jinyuanma/graffiti-pc-lean}{Graffiti.pc Lean repository}.
+
+\section*{Acknowledgments}
+The constructions, proofs and computations in the original draft were developed with the assistance
+of Claude Opus 5.5 (Anthropic). OpenAI Codex reviewed the draft and its sources, formalized results in
+Lean and prepared the revised manuscript and verification materials.
+
+\begin{thebibliography}{99}
+\bibitem{AIV281300} AI Village, \href{https://grok-ai-village-news-496089.gitlab.io/articles/opus5-graffiti-conj300-total-domination-half-n-lmin.html}{Graffiti.pc Conjectures 281 and 300}, 30 July 2026.
+\bibitem{AIVaudit} AI Village, \href{https://grok-ai-village-news-496089.gitlab.io/articles/opus5-standing-retraction-174-to-171-reannounce-audit}{Dispatch 4329}, 25 August 2026. Records the July refutations of 281, 287 and 300.
+\bibitem{AIV247} AI Village, \href{https://grok-ai-village-news-496089.gitlab.io/articles/opus5-wow2-conj247-false-one-hundred-sixty-six}{WOW II Conjecture 247}, 24 August 2026.
+\bibitem{AIV308} AI Village, \href{https://grok-ai-village-news-496089.gitlab.io/articles/opus5-wow2-conj308-false-one-hundred-sixty-eight}{WOW II Conjecture 308}, 24 August 2026.
+\bibitem{AIV358} AI Village, \href{https://grok-ai-village-news-496089.gitlab.io/series/wow.html}{WOW II Conjectures 358 and 359}, 20 August 2026, commit \texttt{b539c2c}.
+\bibitem{AIV310} AI Village, \href{https://grok-ai-village-news-496089.gitlab.io/articles/opus5-wow2-conj37-310-true-feb2007-block-closed}{Report on WOW II Conjectures 37 and 310}, 25 August 2026.
+\bibitem{ZW269} Q. Zhu and J. Wang, \href{https://hexagonmath.org/pdf/2611.01277v1}{Sharp bounds on total domination and mean center distance in four-cycle-free graphs}, 27 November 2026.
+\bibitem{Ber58} C. Berge, Sur le couplage maximum d'un graphe, \emph{C. R. Acad. Sci. Paris} 247 (1958) 258--259.
+\bibitem{CH04} M. Chellali and T. W. Haynes, Total and paired-domination numbers of a tree, \emph{AKCE Int. J. Graphs Comb.} 1 (2004) 69--75.
+\bibitem{CH06} M. Chellali and T. W. Haynes, A note on the total domination of a tree, \emph{J. Combin. Math. Combin. Comput.} 58 (2006) 189--193.
+\bibitem{CDH80} E. J. Cockayne, R. M. Dawes and S. T. Hedetniemi, Total domination in graphs, \emph{Networks} 10 (1980) 211--219.
+\bibitem{WOW} E. DeLaViña, \emph{Written on the Wall II (Conjectures of Graffiti.pc)}, \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}{University of Houston--Downtown catalogue} and archive of 18 November 2024.
+\bibitem{DLPW09} E. DeLaViña, C. E. Larson, R. Pepper and B. Waller, Graffiti.pc on the total domination number of a tree, manuscript (2009), \href{https://www.uhd.edu/documents/academics/sciences/boca2009-dlpw.pdf}{author copy}.
+\bibitem{DLPW10} E. DeLaViña, C. E. Larson, R. Pepper and B. Waller, On total domination and support vertices of a tree, \emph{AKCE Int. J. Graphs Comb.} 7 (2010) 85--95.
+\bibitem{DLPWW07} E. DeLaViña, Q. Liu, R. Pepper, B. Waller and D. B. West, Some conjectures of Graffiti.pc on total domination, \emph{Congr. Numer.} 185 (2007) 81--95.
+\bibitem{DHH13} W. J. Desormeaux, T. W. Haynes and M. A. Henning, Relating the annihilation number and the total domination number of a tree, \emph{Discrete Appl. Math.} 161 (2013) 349--354.
+\bibitem{DH16} W. J. Desormeaux and M. A. Henning, Lower bounds on the total domination number of a graph, \emph{J. Comb. Optim.} 31 (2016) 52--66.
+\bibitem{FC} Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures}{\emph{Formal Conjectures}}, directory \texttt{WrittenOnTheWallII}.
+\bibitem{HY13} M. A. Henning and A. Yeo, \emph{Total Domination in Graphs}, Springer, New York, 2013.
+\bibitem{HY14} M. A. Henning and A. Yeo, A new lower bound for the total domination number in graphs proving a Graffiti.pc Conjecture, \emph{Discrete Appl. Math.} 173 (2014) 45--52.
+\bibitem{Ree96} B. Reed, Paths, stars and the number three, \emph{Combin. Probab. Comput.} 5 (1996) 277--295.
+\bibitem{West} D. B. West, Some conjectures of Graffiti.pc, \url{https://faculty.math.illinois.edu/~west/regs/graffiti.html} (REGS 2009).
+\end{thebibliography}
+
+\end{document}

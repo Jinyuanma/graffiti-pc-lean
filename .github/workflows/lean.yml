@@ -20,6 +20,14 @@ jobs:
                          graffiti_pc_184_counterexample_with_self \
                          graffiti_pc_185_counterexample_with_self graffiti_pc_235 \
                          graffiti_pc_258 graffiti_pc_259 graffiti_pc_260 \
-                         externalNeighbors_bound; do
+                         externalNeighbors_bound \
+                         graffiti_pc_247_counterexample graffiti_pc_281_counterexample \
+                         graffiti_pc_287_counterexample graffiti_pc_300_counterexample \
+                         graffiti_pc_308_counterexample graffiti_pc_310 graffiti_pc_320 \
+                         graffiti_pc_321_order_le_seven graffiti_pc_326 graffiti_pc_342 \
+                         graffiti_pc_343 graffiti_pc_344 graffiti_pc_358_counterexample \
+                         graffiti_pc_359_counterexample totalDominationNumber_support_bound \
+                         TotalDomination.annihilationNumber_compl_tree \
+                         TotalDomination.degree_two_support_bound; do
             grep -Fx "'GraffitiPC.${theorem}' depends on axioms: [propext, Classical.choice, Quot.sound]" axioms.txt
           done
