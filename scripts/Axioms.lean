@@ -2,6 +2,18 @@ import GraffitiPC
 
 /-! The main results must depend only on Lean's three standard axioms. -/
 
+#check @GraffitiPC.graffiti_pc_111
+#check @GraffitiPC.graffiti_pc_111_unrounded
+#check @GraffitiPC.graffiti_pc_137
+#check @GraffitiPC.graffiti_pc_137_singleton_values
+#check @GraffitiPC.graffiti_pc_137_singleton
+
+#print axioms GraffitiPC.graffiti_pc_111
+#print axioms GraffitiPC.graffiti_pc_111_unrounded
+#print axioms GraffitiPC.graffiti_pc_137
+#print axioms GraffitiPC.graffiti_pc_137_singleton_values
+#print axioms GraffitiPC.graffiti_pc_137_singleton
+
 #check @GraffitiPC.graffiti_pc_183
 #check @GraffitiPC.graffiti_pc_184_counterexample
 #check @GraffitiPC.graffiti_pc_185_counterexample
