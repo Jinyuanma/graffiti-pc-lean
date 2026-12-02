@@ -1,6 +1,5 @@
 import GraffitiPC.Main
 import GraffitiPC.Sanity
 import GraffitiPC.Proof111
-import GraffitiPC.Proof137
 import GraffitiPC.TotalDomination.Transmission
 import GraffitiPC.TotalDomination.DegreeTwoSupports

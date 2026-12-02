@@ -9,7 +9,6 @@ Import `GraffitiPC` to use all results.
 | Conjecture | Result | Lean entry point |
 |---|---|---|
 | 111 | Proof, with a stronger unrounded bound for graphs of order at least two | [`graffiti_pc_111`](GraffitiPC/Proof111.lean) |
-| 137 | Proof for graphs of order at least two and a singleton counterexample to the literal statement | [`graffiti_pc_137`](GraffitiPC/Proof137.lean), [`graffiti_pc_137_singleton`](GraffitiPC/Proof137.lean) |
 | 183 | Proof | [`graffiti_pc_183`](GraffitiPC/Main.lean) |
 | 184 | Counterexample | [`graffiti_pc_184_counterexample`](GraffitiPC/Main.lean) |
 | 185 | Counterexample | [`graffiti_pc_185_counterexample`](GraffitiPC/Main.lean) |
@@ -23,7 +22,7 @@ Import `GraffitiPC` to use all results.
 
 | Conjectures | PDF | LaTeX |
 |---|---|---|
-| 111 and 137 | [Paper](paper/graffiti_pc_111_137.pdf) | [Source](paper/graffiti_pc_111_137.tex) |
+| 111 | [Paper](paper/graffiti_pc_111.pdf) | [Source](paper/graffiti_pc_111.tex) |
 | 183–185 | [Paper](paper/graffiti_pc_183_185.pdf) | [Source](paper/graffiti_pc_183_185.tex) |
 | 235 | [Proof note](paper/graffiti_pc_235.pdf) | [Source](paper/graffiti_pc_235.tex) |
 | 258–261 | [Proof note](paper/graffiti_pc_258_261.pdf) | [Source](paper/graffiti_pc_258_261.tex) |
@@ -32,17 +31,12 @@ Import `GraffitiPC` to use all results.
 The note on 258–261 includes an independent derivation of 261 and credits
 Liam Kinnally's earlier formal proof.
 
-## Conjectures 111 and 137
+## Conjecture 111
 
 Conjecture 111 holds for every finite simple connected graph. If the graph
 has at least two vertices, the expression inside the ceiling is at least
 $\alpha(G)-1+1/\alpha(G)$. The complement neighborhood is the union of the
 open neighborhoods of its maximum-degree vertices, as in the catalogue.
-
-Conjecture 137 holds for finite simple connected graphs of order at least
-two by the induced-$P_4$ characterization of cographs. The literal statement
-has a singleton counterexample, where the two sides are $1$ and $4$.
-Lean verifies both the order-restricted theorem and the counterexample.
 
 ## Conjectures 183–185
 
@@ -268,7 +262,7 @@ GitHub Actions builds the project and checks those dependencies.
 
 Jinyuanma prepared the proof and Lean formalization of 183 with GPT-6.2-sol
 (OpenAI) and Claude Opus 5.5 (Anthropic), and the counterexamples and Lean
-formalizations of 184 and 185 and the proofs and formalizations of 111, 137,
+formalizations of 184 and 185 and the proofs and formalizations of 111,
 235, and 258–260 with Codex (OpenAI). The total-domination manuscript was
 prepared with Claude Opus 5.5 and revised and formalized with Codex.
 Prior results are credited in the manuscript.
@@ -276,9 +270,8 @@ Prior results are credited in the manuscript.
 
 ## 中文简介
 
-第 111 题的原式已证明。第 137 题的原式有单顶点反例，至少两个顶点时成立。
-两条结论均已通过 Lean 4 检查。[论文 PDF](paper/graffiti_pc_111_137.pdf) ·
-[第 111 题的 Lean 证明](GraffitiPC/Proof111.lean) · [第 137 题的 Lean 证明](GraffitiPC/Proof137.lean)
+第 111 题的原式已证明，并通过 Lean 4 检查。
+[论文 PDF](paper/graffiti_pc_111.pdf) · [Lean 证明](GraffitiPC/Proof111.lean)
 
 第 183、235、258–260 题已证明。第 184、185 题由同一个 54 顶点图证伪，两种平均距离约定都适用。
 第 235 和 258–260 题给出有限连通图的总支配数下界。上述结果均通过 Lean 4 检查。

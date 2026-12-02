@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={The independence bound in Graffiti.pc Conjecture 111},pdfauthor={Jinyuanma with Codex}}
+\title{The independence bound in Graffiti.pc Conjecture 111}
+\author{Jinyuanma\\ \small with Codex (OpenAI)}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+Let $G$ be a finite simple connected graph with $n$ vertices. Write
+$N_G[v]=N_G(v)\cup\{v\}$ and $\lambda(v)=\alpha(G[N_G(v)])$, where
+$N_G(v)$ is the open neighborhood of $v$. Let $\bar\lambda$ be the mean
+of the local independence numbers $\lambda(v)$. For a set $S$, the
+catalogue uses $N_G(S)=\bigcup_{u\in S}N_G(u)$ \cite{wowii}.
+
+\begin{theorem}[Conjecture 111]
+Let $S$ be the set of maximum-degree vertices of $\overline G$. Then
+\[
+ \alpha(G)\le\left\lceil 1+|N_{\overline G}(S)|(\bar\lambda-1)\right\rceil.
+\]
+If $n\ge2$, the expression before rounding is at least
+$\alpha(G)-1+1/\alpha(G)$.
+\end{theorem}
+
+\begin{proof}
+For $n=1$, $N_{\overline G}(S)$ is empty and the ceiling is $1$.
+Assume $n\ge2$. Fix a maximum independent set $I$ of size $a$ and put
+$s=\sum_v(\lambda(v)-1)$. Every vertex has a neighbor, so
+$0\le s\le n(a-1)$.
+
+First, $s\ge a-1$. Visit the vertices in a connected ordering starting
+at a vertex of $I$. Mark the starting vertex immediately, and at each
+subsequent vertex $v$ mark its unmarked neighbors in $I$. If $v$ marks
+$k$ new vertices, they and an earlier neighbor of $v$ form an independent
+subset of $N_G(v)$ of size $k+1$. If the earlier neighbor belongs to
+$I$ it has already been marked, and any adjacency to it would have
+caused an earlier mark.
+Every vertex of $I$ other than the start has an earlier neighbor when
+visited, so all $a-1$ such vertices are marked. Summing
+$\lambda(v)-1\ge k$ proves the bound.
+
+Now $S$ is also the minimum-degree set of $G$. Set
+$C=\bigcap_{u\in S}N_G[u]$ and $c=|C|$. Membership in $C$ means that
+there is no neighbor in $S$ in the complement, so
+$|N_{\overline G}(S)|=n-c$. Each $N_G[i]$ for $i\in I$ has size at
+least $c$, since $c\le1+\delta(G)$. Equality implies $i\in S$ and
+$N_G[i]=C$. At most one member of $I$ has this property, since two
+such vertices would be adjacent. Thus
+\[
+ a(c+1)-1\le \sum_{i\in I}|N_G[i]|
+ =a+\sum_{v\notin I}|N_G(v)\cap I|
+ \le a+\sum_{v\notin I}\lambda(v)\le n+s.
+\]
+With $x=s-a+1\ge0$, we have $ac\le n+x$. Using $s\le n(a-1)$ gives
+\[
+ \frac{(n-c)s}{n}\ge s-\frac{s+x(a-1)}{a}=a-2+\frac1a.
+\]
+Since $s/n=\bar\lambda-1$, the expression inside the ceiling is at
+least $a-1+1/a$. Its ceiling is at least $a$.
+\end{proof}
+
+\paragraph{Formalization.}
+The Lean 4 module \texttt{GraffitiPC.Proof111} proves the rounded bound
+and the stronger unrounded bound. Build with \mbox{\texttt{lake build}}.
+
+\begin{thebibliography}{9}
+\bibitem{wowii} E. DeLaVi\~na, \emph{Written on the Wall II: Conjectures of
+Graffiti.pc}, University of Houston--Downtown, entry 111.
+\href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{Online catalogue}.
+\end{thebibliography}
+\end{document}

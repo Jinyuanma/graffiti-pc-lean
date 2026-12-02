@@ -16,8 +16,6 @@ jobs:
         run: |
           lake env lean scripts/Axioms.lean | tee axioms.txt
           for theorem in graffiti_pc_111 graffiti_pc_111_unrounded \
-                         graffiti_pc_137 graffiti_pc_137_singleton_values \
-                         graffiti_pc_137_singleton \
                          graffiti_pc_183 graffiti_pc_184_185_common_counterexample \
                          graffiti_pc_184_counterexample graffiti_pc_185_counterexample \
                          graffiti_pc_184_counterexample_with_self \
